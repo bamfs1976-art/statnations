@@ -504,12 +504,12 @@ function OverviewTab() {
   return (
     <div>
       <div className="stat-grid">
-        <div className="stat-card"><div className="label">Football Editions</div><div className="value">137</div><div className="sub">1887 – 2024</div></div>
-        <div className="stat-card"><div className="label">Hurling Editions</div><div className="value">137</div><div className="sub">1887 – 2024</div></div>
-        <div className="stat-card"><div className="label">Football Champion</div><div className="value">Kerry</div><div className="sub">38 titles</div></div>
-        <div className="stat-card"><div className="label">Hurling Champion</div><div className="value">Kilkenny</div><div className="sub">37 titles</div></div>
-        <div className="stat-card"><div className="label">Sam Maguire 2024</div><div className="value">Dublin</div><div className="sub">vs Galway</div></div>
-        <div className="stat-card"><div className="label">Liam McCarthy 2024</div><div className="value">Clare</div><div className="sub">vs Cork</div></div>
+        <div className="stat-card"><div className="label">Football Editions</div><div className="value">139</div><div className="sub">1887 – 2026</div></div>
+        <div className="stat-card"><div className="label">Hurling Editions</div><div className="value">139</div><div className="sub">1887 – 2026</div></div>
+        <div className="stat-card"><div className="label">Most Football Titles</div><div className="value">Kerry</div><div className="sub">39 titles</div></div>
+        <div className="stat-card"><div className="label">Most Hurling Titles</div><div className="value">Kilkenny</div><div className="sub">36 titles</div></div>
+        <div className="stat-card"><div className="label">Sam Maguire 2026</div><div className="value">Mayo</div><div className="sub">beat Kerry 1-20 to 1-17</div></div>
+        <div className="stat-card"><div className="label">Liam MacCarthy 2026</div><div className="value">Limerick</div><div className="sub">beat Galway 1-29 to 1-18</div></div>
       </div>
 
       <div className="two-col">
@@ -541,7 +541,7 @@ function OverviewTab() {
 
       <div className="two-col">
         <div className="chart-card">
-          <h3>Recent Football Finals (2015–2024)</h3>
+          <h3>Recent Football Finals (2017–2026)</h3>
           <div className="recent-finals">
             {recentFootball.map(f=>(
               <div className="rf-card" key={f.year}>
@@ -553,7 +553,7 @@ function OverviewTab() {
           </div>
         </div>
         <div className="chart-card">
-          <h3>Recent Hurling Finals (2015–2024)</h3>
+          <h3>Recent Hurling Finals (2017–2026)</h3>
           <div className="recent-finals">
             {recentHurling.map(f=>(
               <div className="rf-card" key={f.year}>

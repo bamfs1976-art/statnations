@@ -3,6 +3,7 @@ import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, L
 import { useData } from '../../lib/useData.js';
 import { Globe2, MapPin, Volleyball } from 'lucide-react';
 import Glyph from '../../components/Glyph.jsx';
+import { NC_ROUNDS, NC_FINALS, NC_TRY_BONUS, CUP_ROUNDS, CUP_TRY_BONUS } from './nations-2026.js';
 
 
 var T5 = ["England","France","Ireland","Scotland","Wales"];
@@ -397,7 +398,7 @@ function RugbyStatNations() {
         <div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",opacity:0.06,pointerEvents:"none"}} aria-hidden="true">
           <svg width="200" height="40" viewBox="0 0 200 40"><line x1="0" y1="20" x2="80" y2="20" stroke="#f8fafc" strokeWidth="1"/><circle cx="100" cy="20" r="15" fill="none" stroke="#f8fafc" strokeWidth="1"/><line x1="120" y1="20" x2="200" y2="20" stroke="#f8fafc" strokeWidth="1"/></svg>
         </div>
-        <p style={{fontSize:11,color:"rgba(248,250,252,0.35)",letterSpacing:"0.06em",fontFamily:"var(--ff-head)",textTransform:"uppercase",position:"relative"}}><span style={{color:"var(--rf-gold)"}}>RUGBY STAT</span>NATIONS {"\u00b7"} DATA FROM 1871{"\u2013"}2026 {"\u00b7"} {intl.length+sn.length} MATCHES {"\u00b7"} Last updated 9 Aug 2026</p>
+        <p style={{fontSize:11,color:"rgba(248,250,252,0.35)",letterSpacing:"0.06em",fontFamily:"var(--ff-head)",textTransform:"uppercase",position:"relative"}}><span style={{color:"var(--rf-gold)"}}>RUGBY STAT</span>NATIONS {"\u00b7"} DATA FROM 1871{"\u2013"}2026 {"\u00b7"} {intl.length+sn.length} MATCHES {"\u00b7"} Last updated 30 Dec 2026</p>
       </footer>
     </div>
   );
@@ -1443,57 +1444,9 @@ function Fixtures({intl,sn}){
     return Object.values(teams).sort((a,b)=>b.pts-a.pts||(b.pf-b.pa)-(a.pf-a.pa)||b.pf-a.pf);
   },[]);
 
-  // 2026 Nations Championship fixtures (July-November)
-  const nc2026Rounds=[
-    {round:"Round 1",date:"Sat 4 July",matches:[
-      {home:"New Zealand",away:"France",hs:34,as:32,venue:"One New Zealand Stadium, Christchurch"},
-      {home:"Australia",away:"Ireland",hs:31,as:33,venue:"Allianz Stadium, Sydney"},
-      {home:"Japan",away:"Italy",hs:27,as:10,venue:"Tokyo Chichibunomiya Stadium"},
-      {home:"Fiji",away:"Wales",hs:24,as:39,venue:"Cardiff City Stadium, Cardiff"},
-      {home:"South Africa",away:"England",hs:45,as:21,venue:"Ellis Park, Johannesburg"},
-      {home:"Argentina",away:"Scotland",hs:38,as:47,venue:"Estadio Mario Alberto Kempes, Córdoba"},
-    ]},
-    {round:"Round 2",date:"Sat 11 July",matches:[
-      {home:"New Zealand",away:"Italy",hs:47,as:17,venue:"Hnry Stadium, Wellington"},
-      {home:"Australia",away:"France",hs:26,as:42,venue:"Suncorp Stadium, Brisbane"},
-      {home:"Japan",away:"Ireland",hs:20,as:36,venue:"Tokyo"},
-      {home:"Fiji",away:"England",hs:8,as:73,venue:"Hill Dickinson Stadium, Liverpool"},
-      {home:"South Africa",away:"Scotland",hs:42,as:28,venue:"Loftus Versfeld, Pretoria"},
-      {home:"Argentina",away:"Wales",hs:35,as:21,venue:"Estadio San Juan del Bicentenario, San Juan"},
-    ]},
-    {round:"Round 3",date:"Sat 18 July",matches:[
-      {home:"Japan",away:"France",hs:15,as:42,venue:"Japan National Stadium, Tokyo"},
-      {home:"New Zealand",away:"Ireland",hs:40,as:21,venue:"Eden Park, Auckland"},
-      {home:"Australia",away:"Italy",hs:57,as:10,venue:"HBF Park, Perth"},
-      {home:"Fiji",away:"Scotland",hs:17,as:33,venue:"Scottish Gas Murrayfield, Edinburgh"},
-      {home:"South Africa",away:"Wales",hs:43,as:0,venue:"Hollywoodbets Kings Park, Durban"},
-      {home:"Argentina",away:"England",hs:24,as:31,venue:"Estadio Único Madre de Ciudades, Santiago del Estero"},
-    ]},
-    {round:"Round 4",date:"6–8 Nov",matches:[
-      {home:"Ireland",away:"Argentina",venue:"Aviva Stadium, Dublin"},
-      {home:"Italy",away:"South Africa",venue:"TBC, Italy"},
-      {home:"Scotland",away:"New Zealand",venue:"Scottish Gas Murrayfield, Edinburgh"},
-      {home:"Wales",away:"Japan",venue:"Principality Stadium, Cardiff"},
-      {home:"France",away:"Fiji",venue:"TBC, France"},
-      {home:"England",away:"Australia",venue:"Allianz Stadium, London"},
-    ]},
-    {round:"Round 5",date:"13–15 Nov",matches:[
-      {home:"France",away:"South Africa",venue:"Stade de France, Paris"},
-      {home:"Italy",away:"Argentina",venue:"TBC, Italy"},
-      {home:"Wales",away:"New Zealand",venue:"Principality Stadium, Cardiff"},
-      {home:"England",away:"Japan",venue:"Allianz Stadium, London"},
-      {home:"Ireland",away:"Fiji",venue:"Aviva Stadium, Dublin"},
-      {home:"Scotland",away:"Australia",venue:"Scottish Gas Murrayfield, Edinburgh"},
-    ]},
-    {round:"Round 6",date:"Sat 21 Nov",matches:[
-      {home:"England",away:"New Zealand",venue:"Allianz Stadium, London"},
-      {home:"Scotland",away:"Japan",venue:"Scottish Gas Murrayfield, Edinburgh"},
-      {home:"Ireland",away:"South Africa",venue:"Aviva Stadium, Dublin"},
-      {home:"Italy",away:"Fiji",venue:"TBC, Italy"},
-      {home:"France",away:"Argentina",venue:"Stade de France, Paris"},
-      {home:"Wales",away:"Australia",venue:"Principality Stadium, Cardiff"},
-    ]},
-  ];
+  // Latest first: finals weekend, then rounds 6 to 1
+  const nc2026Rounds=[...NC_ROUNDS,NC_FINALS].reverse();
+  const cupRounds=[...CUP_ROUNDS].reverse();
 
   // Head-to-head context for upcoming matches
   const getH2H=(t1,t2)=>{
@@ -1515,7 +1468,7 @@ function Fixtures({intl,sn}){
     </div>
 
     <div className="rf-sub-tabs" style={{display:"flex",gap:6,marginBottom:24}}>
-      {[{id:"6n2026",label:"2026 Six Nations",ic:"\ud83c\udfc6"},{id:"upcoming",label:"Upcoming",ic:"\ud83d\udcc6"},{id:"6n2027",label:"2027 Six Nations",ic:"\ud83d\udcc5"},{id:"nc2026",label:"Nations Championship",ic:"\ud83c\udf0d"},{id:"nationscup2026",label:"Nations Cup",ic:"\ud83c\udf10"},{id:"calendar",label:"By Date",ic:"\ud83d\udcc5"}].map(t=>(
+      {[{id:"6n2026",label:"2026 Six Nations",ic:"\ud83c\udfc6"},{id:"upcoming",label:"Latest Results",ic:"\ud83d\udcc6"},{id:"6n2027",label:"2027 Six Nations",ic:"\ud83d\udcc5"},{id:"nc2026",label:"Nations Championship",ic:"\ud83c\udf0d"},{id:"nationscup2026",label:"Nations Cup",ic:"\ud83c\udf10"},{id:"calendar",label:"By Date",ic:"\ud83d\udcc5"}].map(t=>(
         <button key={t.id} onClick={()=>setSub(t.id)}
           style={{padding:"10px 20px",fontSize:12.5,fontWeight:sub===t.id?600:400,color:sub===t.id?"#F5F7FA":"#5A6A82",background:sub===t.id?"rgba(26,95,58,0.15)":"rgba(255,255,255,0.02)",border:"1px solid "+(sub===t.id?"rgba(212,160,23,0.25)":"rgba(255,255,255,0.05)"),borderRadius:10,cursor:"pointer",transition:"all 0.2s",letterSpacing:"0.02em",display:"flex",alignItems:"center",gap:6}}><span style={{fontSize:13}}>{t.ic}</span>{t.label}</button>
       ))}
@@ -1571,8 +1524,8 @@ function Fixtures({intl,sn}){
         </div>
       </Card>
 
-      <Card title="2026 Nations Championship — Results & Fixtures" icon={"\ud83c\udf0d"}>
-        <p style={{color:"#94a3b8",fontSize:13,marginBottom:16}}>North vs South · 6 rounds (July + November) · Finals Weekend 27–29 Nov at Allianz Stadium, Twickenham</p>
+      <Card title="2026 Nations Championship — Results" icon={"\ud83c\udf0d"}>
+        <p style={{color:"#94a3b8",fontSize:13,marginBottom:16}}>France are the first champions, beating South Africa 40–34 in the Grand Final at Twickenham on 29 November · latest results first</p>
         {nc2026Rounds.map((r,i)=>(
           <div key={i} style={{marginBottom:20}}>
             <div style={{fontSize:12,fontWeight:700,color:"#d4a017",fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:8}}>{r.round} — {r.date}</div>
@@ -1590,45 +1543,20 @@ function Fixtures({intl,sn}){
         ))}
         <div style={{padding:"10px 14px",borderRadius:8,background:"rgba(212,160,23,0.06)",border:"1px solid rgba(212,160,23,0.15)",marginTop:8}}>
           <div style={{fontSize:11,fontWeight:700,color:"#d4a017",fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",letterSpacing:"0.08em"}}>Finals Weekend — 27–29 November · Allianz Stadium, Twickenham</div>
-          <div style={{fontSize:12,color:"#94a3b8",marginTop:4}}>Teams ranked 1–6 in each conference play their North vs South counterpart. Grand Final: 1st North vs 1st South on Sunday 29 Nov.</div>
+          <div style={{fontSize:12,color:"#94a3b8",marginTop:4}}>France won the title. New Zealand finished third, beating England 26–8. Ireland finished fifth, Argentina seventh, Wales ninth and Italy eleventh.</div>
         </div>
       </Card>
 
-      <Card title="2026 Nations Cup — July Results" icon={"\ud83c\udf10"} style={{marginTop:24}}>
-        <p style={{color:"#94a3b8",fontSize:13,marginBottom:20}}>12 nations · 2 pools · July window played 4–19 July, November return leg to come · All RWC 2027 qualified</p>
-        {[
-          {date:"4–5 Jul",label:"Round 1",inaugural:true,matches:[
-            {home:"Uruguay 🇺🇾",away:"Georgia 🇬🇪",hs:34,as:41,venue:"Montevideo",note:"Inaugural match"},
-            {home:"USA 🇺🇸",away:"Portugal 🇵🇹",hs:30,as:29,venue:"Cary, NC"},
-            {home:"Canada 🇨🇦",away:"Spain 🇪🇸",hs:42,as:42,venue:"Edmonton"},
-            {home:"Chile 🇨🇱",away:"Romania 🇷🇴",hs:48,as:31,venue:"Santiago"},
-            {home:"Samoa 🇼🇸",away:"Hong Kong China 🇭🇰",hs:66,as:19,venue:"Apia"},
-            {home:"Tonga 🇹🇴",away:"Zimbabwe 🇿🇼",hs:36,as:26,venue:"Nuku'alofa"},
-          ]},
-          {date:"11–12 Jul",label:"Round 2",matches:[
-            {home:"Uruguay 🇺🇾",away:"Romania 🇷🇴",hs:36,as:36,venue:"Montevideo"},
-            {home:"USA 🇺🇸",away:"Zimbabwe 🇿🇼",hs:31,as:15,venue:"Denver"},
-            {home:"Canada 🇨🇦",away:"Portugal 🇵🇹",hs:14,as:38,venue:"Winnipeg"},
-            {home:"Chile 🇨🇱",away:"Hong Kong China 🇭🇰",hs:38,as:17,venue:"Santiago"},
-            {home:"Samoa 🇼🇸",away:"Georgia 🇬🇪",hs:12,as:33,venue:"Apia"},
-            {home:"Tonga 🇹🇴",away:"Spain 🇪🇸",hs:19,as:32,venue:"Nuku'alofa"},
-          ]},
-          {date:"18–19 Jul",label:"Round 3",matches:[
-            {home:"Uruguay 🇺🇾",away:"Hong Kong China 🇭🇰",hs:40,as:42,venue:"Montevideo"},
-            {home:"Samoa 🇼🇸",away:"Romania 🇷🇴",hs:37,as:38,venue:"Apia"},
-            {home:"Chile 🇨🇱",away:"Georgia 🇬🇪",hs:22,as:49,venue:"Santiago"},
-            {home:"USA 🇺🇸",away:"Spain 🇪🇸",venue:"Charlotte",note:"USA won · score TBC"},
-            {home:"Canada 🇨🇦",away:"Zimbabwe 🇿🇼",venue:"Edmonton",note:"Canada won · score TBC"},
-            {home:"Tonga 🇹🇴",away:"Portugal 🇵🇹",venue:"Nuku'alofa",note:"Portugal won · score TBC"},
-          ]},
-        ].map((round,ri)=>(
+      <Card title="2026 Nations Cup — Results" icon={"\ud83c\udf10"} style={{marginTop:24}}>
+        <p style={{color:"#94a3b8",fontSize:13,marginBottom:20}}>12 nations · 2 pools · Pool champions: USA (Americas & Pacific) and Georgia (Europe, Africa & Asia) · latest results first</p>
+        {cupRounds.map((round,ri)=>(
           <div key={ri} style={{marginBottom:20}}>
             <div style={{fontSize:12,fontWeight:700,color:"#d4a017",fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:8,paddingBottom:4,borderBottom:"1px solid rgba(212,160,23,0.1)"}}>
-              {round.label} — {round.date}{round.inaugural?" Inaugural round":""}
+              {round.label} — {round.date}
             </div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:6}}>
               {round.matches.map((m,j)=>(
-                <div key={j} style={{display:"flex",alignItems:"center",gap:8,padding:"9px 14px",borderRadius:8,background:ri===0&&j===0?"rgba(212,160,23,0.07)":"rgba(255,255,255,0.02)",border:"1px solid "+(ri===0&&j===0?"rgba(212,160,23,0.25)":"rgba(255,255,255,0.05)")}}>
+                <div key={j} style={{display:"flex",alignItems:"center",gap:8,padding:"9px 14px",borderRadius:8,background:m.note==="Inaugural match"?"rgba(212,160,23,0.07)":"rgba(255,255,255,0.02)",border:"1px solid "+(m.note==="Inaugural match"?"rgba(212,160,23,0.25)":"rgba(255,255,255,0.05)")}}>
                   <div style={{flex:1,textAlign:"right",fontSize:12,fontWeight:typeof m.hs==="number"&&m.hs>m.as?700:600,color:typeof m.hs==="number"&&m.hs<m.as?"#94a3b8":"#f8fafc"}}>{m.home}</div>
                   <div style={{padding:"3px 10px",borderRadius:6,background:"rgba(26,95,58,0.12)",fontSize:11,fontWeight:700,color:typeof m.hs==="number"?"#d4a017":"#94a3b8",fontFamily:typeof m.hs==="number"?"'JetBrains Mono',monospace":undefined,whiteSpace:"nowrap"}}>{typeof m.hs==="number"?`${m.hs}–${m.as}`:"vs"}</div>
                   <div style={{flex:1,fontSize:12,fontWeight:typeof m.as==="number"&&m.as>m.hs?700:600,color:typeof m.as==="number"&&m.as<m.hs?"#94a3b8":"#f8fafc"}}>{m.away}</div>
@@ -1638,10 +1566,6 @@ function Fixtures({intl,sn}){
             </div>
           </div>
         ))}
-        <div style={{padding:"10px 14px",borderRadius:8,background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.06)"}}>
-          <div style={{fontSize:11,fontWeight:700,color:"#94a3b8",fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",letterSpacing:"0.08em"}}>November 2026 Window</div>
-          <div style={{fontSize:12,color:"#64748b",marginTop:4}}>Return fixtures hosted in Europe and Asia — 3 matches per team. Full schedule TBA. Tournament concludes 21 November 2026.</div>
-        </div>
       </Card>
     </div>}
 
@@ -1705,8 +1629,8 @@ function Fixtures({intl,sn}){
           </div>
         </div>
       </Card>
-      <Card title="Full Fixture Schedule — All 6 Rounds" icon={"\ud83d\udcc6"} style={{marginBottom:24}}>
-        <p style={{color:"#94a3b8",fontSize:13,marginBottom:20}}>North vs South · Rounds 1–3 in July, Rounds 4–6 in November · Finals Weekend 27–29 Nov at Twickenham</p>
+      <Card title="All Results — 6 Rounds and Finals" icon={"\ud83d\udcc6"} style={{marginBottom:24}}>
+        <p style={{color:"#94a3b8",fontSize:13,marginBottom:20}}>North vs South · France won the Grand Final 40–34 against South Africa · latest results first</p>
         {nc2026Rounds.map((r,i)=>(
           <div key={i} style={{marginBottom:20}}>
             <div style={{fontSize:12,fontWeight:700,color:"#d4a017",fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:8,paddingBottom:4,borderBottom:"1px solid rgba(212,160,23,0.1)"}}>{r.round} — {r.date}</div>
@@ -1724,7 +1648,7 @@ function Fixtures({intl,sn}){
         ))}
         <div style={{padding:"10px 14px",borderRadius:8,background:"rgba(212,160,23,0.06)",border:"1px solid rgba(212,160,23,0.15)"}}>
           <div style={{fontSize:11,fontWeight:700,color:"#d4a017",fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",letterSpacing:"0.08em"}}>Finals Weekend — 27–29 November · Allianz Stadium, Twickenham</div>
-          <div style={{fontSize:12,color:"#94a3b8",marginTop:4}}>Top team from each conference meet in the Grand Final (Sunday 29 Nov). First-ever Nations Championship champion crowned in London.</div>
+          <div style={{fontSize:12,color:"#94a3b8",marginTop:4}}>France beat South Africa 40–34 on Sunday 29 November to become the first Nations Championship winners.</div>
         </div>
       </Card>
     </div>}
@@ -1758,46 +1682,21 @@ function Fixtures({intl,sn}){
             <div style={{fontSize:12,color:"#94a3b8"}}>4 July 2026 — Inaugural round · Uruguay vs Georgia, Montevideo</div>
             <div style={{fontSize:12,color:"#94a3b8"}}>11 July 2026 — Round 2 across all venues</div>
             <div style={{fontSize:12,color:"#94a3b8"}}>18 July 2026 — Round 3 (final July window)</div>
-            <div style={{fontSize:12,color:"#94a3b8"}}>November 2026 — Return legs hosted in Europe & Asia · TBA</div>
+            <div style={{fontSize:12,color:"#94a3b8"}}>6–21 November 2026 — Rounds 4–6 in Europe and Hong Kong · USA and Georgia finish as pool champions</div>
           </div>
         </div>
       </Card>
 
-      <Card title="July 2026 Fixtures — All 3 Rounds" icon={"\ud83d\udcc6"} style={{marginBottom:24}}>
-        <p style={{color:"#94a3b8",fontSize:13,marginBottom:20}}>Each team plays one match per round · Cross-pool format · Americas & Pacific home venues</p>
-        {[
-          {date:"4–5 Jul",label:"Round 1",inaugural:true,matches:[
-            {home:"Uruguay 🇺🇾",away:"Georgia 🇬🇪",hs:34,as:41,venue:"Montevideo",note:"Inaugural match"},
-            {home:"USA 🇺🇸",away:"Portugal 🇵🇹",hs:30,as:29,venue:"Cary, NC"},
-            {home:"Canada 🇨🇦",away:"Spain 🇪🇸",hs:42,as:42,venue:"Edmonton"},
-            {home:"Chile 🇨🇱",away:"Romania 🇷🇴",hs:48,as:31,venue:"Santiago"},
-            {home:"Samoa 🇼🇸",away:"Hong Kong China 🇭🇰",hs:66,as:19,venue:"Apia"},
-            {home:"Tonga 🇹🇴",away:"Zimbabwe 🇿🇼",hs:36,as:26,venue:"Nuku'alofa"},
-          ]},
-          {date:"11–12 Jul",label:"Round 2",matches:[
-            {home:"Uruguay 🇺🇾",away:"Romania 🇷🇴",hs:36,as:36,venue:"Montevideo"},
-            {home:"USA 🇺🇸",away:"Zimbabwe 🇿🇼",hs:31,as:15,venue:"Denver"},
-            {home:"Canada 🇨🇦",away:"Portugal 🇵🇹",hs:14,as:38,venue:"Winnipeg"},
-            {home:"Chile 🇨🇱",away:"Hong Kong China 🇭🇰",hs:38,as:17,venue:"Santiago"},
-            {home:"Samoa 🇼🇸",away:"Georgia 🇬🇪",hs:12,as:33,venue:"Apia"},
-            {home:"Tonga 🇹🇴",away:"Spain 🇪🇸",hs:19,as:32,venue:"Nuku'alofa"},
-          ]},
-          {date:"18–19 Jul",label:"Round 3",matches:[
-            {home:"Uruguay 🇺🇾",away:"Hong Kong China 🇭🇰",hs:40,as:42,venue:"Montevideo"},
-            {home:"Samoa 🇼🇸",away:"Romania 🇷🇴",hs:37,as:38,venue:"Apia"},
-            {home:"Chile 🇨🇱",away:"Georgia 🇬🇪",hs:22,as:49,venue:"Santiago"},
-            {home:"USA 🇺🇸",away:"Spain 🇪🇸",venue:"Charlotte",note:"USA won · score TBC"},
-            {home:"Canada 🇨🇦",away:"Zimbabwe 🇿🇼",venue:"Edmonton",note:"Canada won · score TBC"},
-            {home:"Tonga 🇹🇴",away:"Portugal 🇵🇹",venue:"Nuku'alofa",note:"Portugal won · score TBC"},
-          ]},
-        ].map((round,ri)=>(
+      <Card title="All Results — 6 Rounds" icon={"\ud83d\udcc6"} style={{marginBottom:24}}>
+        <p style={{color:"#94a3b8",fontSize:13,marginBottom:20}}>Each team played one match per round · Cross-pool format · latest results first</p>
+        {cupRounds.map((round,ri)=>(
           <div key={ri} style={{marginBottom:20}}>
             <div style={{fontSize:12,fontWeight:700,color:"#d4a017",fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:8,paddingBottom:4,borderBottom:"1px solid rgba(212,160,23,0.1)"}}>
-              {round.label} — {round.date}{round.inaugural?" Inaugural round":""}
+              {round.label} — {round.date}
             </div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:6}}>
               {round.matches.map((m,j)=>(
-                <div key={j} style={{display:"flex",alignItems:"center",gap:8,padding:"9px 14px",borderRadius:8,background:ri===0&&j===0?"rgba(212,160,23,0.07)":"rgba(255,255,255,0.02)",border:"1px solid "+(ri===0&&j===0?"rgba(212,160,23,0.25)":"rgba(255,255,255,0.05)")}}>
+                <div key={j} style={{display:"flex",alignItems:"center",gap:8,padding:"9px 14px",borderRadius:8,background:m.note==="Inaugural match"?"rgba(212,160,23,0.07)":"rgba(255,255,255,0.02)",border:"1px solid "+(m.note==="Inaugural match"?"rgba(212,160,23,0.25)":"rgba(255,255,255,0.05)")}}>
                   <div style={{flex:1,textAlign:"right",fontSize:12,fontWeight:typeof m.hs==="number"&&m.hs>m.as?700:600,color:typeof m.hs==="number"&&m.hs<m.as?"#94a3b8":"#f8fafc"}}>{m.home}</div>
                   <div style={{padding:"3px 10px",borderRadius:6,background:"rgba(26,95,58,0.12)",fontSize:11,fontWeight:700,color:typeof m.hs==="number"?"#d4a017":"#94a3b8",fontFamily:typeof m.hs==="number"?"'JetBrains Mono',monospace":undefined,whiteSpace:"nowrap"}}>{typeof m.hs==="number"?`${m.hs}–${m.as}`:"vs"}</div>
                   <div style={{flex:1,fontSize:12,fontWeight:typeof m.as==="number"&&m.as>m.hs?700:600,color:typeof m.as==="number"&&m.as<m.hs?"#94a3b8":"#f8fafc"}}>{m.away}</div>
@@ -1807,117 +1706,15 @@ function Fixtures({intl,sn}){
             </div>
           </div>
         ))}
-        <div style={{padding:"10px 14px",borderRadius:8,background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.06)"}}>
-          <div style={{fontSize:11,fontWeight:700,color:"#94a3b8",fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",letterSpacing:"0.08em"}}>November 2026 Window</div>
-          <div style={{fontSize:12,color:"#64748b",marginTop:4}}>Return fixtures hosted in Europe and Asia — 3 matches per team. Full schedule TBA. Tournament concludes 21 November 2026.</div>
-        </div>
       </Card>
     </div>}
 
     {sub==="calendar"&&<div>
       <div style={{marginBottom:24}}>
         <h3 style={{margin:0,fontSize:20,fontWeight:700,fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",color:"#f8fafc"}}>All Upcoming Matches — Chronological</h3>
-        <p style={{margin:"6px 0 0",fontSize:13,color:"#94a3b8"}}>Nations Championship · Nations Cup · 2027 Six Nations · sorted by match date</p>
+        <p style={{margin:"6px 0 0",fontSize:13,color:"#94a3b8"}}>2027 Six Nations · sorted by match date</p>
       </div>
       {[
-        {
-          window:"July 2026",sortKey:1,dates:"4 July 2026",weekends:[
-            {date:"Sat 4 July 2026",tournaments:[
-              {label:"Nations Championship — Round 1",accent:"#3ddc84",matches:[
-                {home:"New Zealand",away:"France",venue:"Christchurch"},
-                {home:"Australia",away:"Ireland",venue:"Sydney"},
-                {home:"Japan",away:"Italy",venue:"Tokyo"},
-                {home:"Fiji",away:"Wales",venue:"Cardiff"},
-                {home:"South Africa",away:"England",venue:"Johannesburg"},
-                {home:"Argentina",away:"Scotland",venue:"Córdoba"},
-              ]},
-              {label:"Nations Cup — Round 1 Inaugural",accent:"#d4a017",matches:[
-                {home:"Uruguay 🇺🇾",away:"Georgia 🇬🇪",venue:"Montevideo",note:"Inaugural match"},
-                {home:"USA 🇺🇸",away:"Portugal 🇵🇹",venue:"Cary, NC"},
-                {home:"Canada 🇨🇦",away:"Spain 🇪🇸",venue:"Edmonton"},
-                {home:"Chile 🇨🇱",away:"Romania 🇷🇴",venue:"Santiago"},
-                {home:"Samoa 🇼🇸",away:"Zimbabwe 🇿🇼",venue:"Apia"},
-                {home:"Tonga 🇹🇴",away:"Hong Kong China 🇭🇰",venue:"Nuku'alofa"},
-              ]},
-            ]},
-            {date:"Sat 11 July 2026",tournaments:[
-              {label:"Nations Championship — Round 2",accent:"#3ddc84",matches:[
-                {home:"New Zealand",away:"Italy",venue:"Wellington"},
-                {home:"Australia",away:"France",venue:"Brisbane"},
-                {home:"Japan",away:"Ireland",venue:"Tokyo"},
-                {home:"Fiji",away:"England",venue:"Liverpool"},
-                {home:"South Africa",away:"Scotland",venue:"Pretoria"},
-                {home:"Argentina",away:"Wales",venue:"San Juan"},
-              ]},
-              {label:"Nations Cup — Round 2",accent:"#d4a017",matches:[
-                {home:"Uruguay 🇺🇾",away:"Spain 🇪🇸",venue:"Montevideo"},
-                {home:"USA 🇺🇸",away:"Romania 🇷🇴",venue:"Denver"},
-                {home:"Canada 🇨🇦",away:"Georgia 🇬🇪",venue:"Winnipeg"},
-                {home:"Chile 🇨🇱",away:"Hong Kong China 🇭🇰",venue:"Santiago"},
-                {home:"Samoa 🇼🇸",away:"Portugal 🇵🇹",venue:"Apia"},
-                {home:"Tonga 🇹🇴",away:"Zimbabwe 🇿🇼",venue:"Nuku'alofa"},
-              ]},
-            ]},
-            {date:"Sat 18 July 2026",tournaments:[
-              {label:"Nations Championship — Round 3",accent:"#3ddc84",matches:[
-                {home:"Japan",away:"France",venue:"Tokyo"},
-                {home:"New Zealand",away:"Ireland",venue:"Auckland"},
-                {home:"Australia",away:"Italy",venue:"Perth"},
-                {home:"Fiji",away:"Scotland",venue:"Edinburgh"},
-                {home:"South Africa",away:"Wales",venue:"Durban"},
-                {home:"Argentina",away:"England",venue:"Santiago del Estero"},
-              ]},
-              {label:"Nations Cup — Round 3",accent:"#d4a017",matches:[
-                {home:"Uruguay 🇺🇾",away:"Romania 🇷🇴",venue:"Montevideo"},
-                {home:"USA 🇺🇸",away:"Georgia 🇬🇪",venue:"Charlotte"},
-                {home:"Canada 🇨🇦",away:"Portugal 🇵🇹",venue:"Edmonton"},
-                {home:"Chile 🇨🇱",away:"Zimbabwe 🇿🇼",venue:"Santiago"},
-                {home:"Samoa 🇼🇸",away:"Hong Kong China 🇭🇰",venue:"Apia"},
-                {home:"Tonga 🇹🇴",away:"Spain 🇪🇸",venue:"Nuku'alofa"},
-              ]},
-            ]},
-          ],
-        },
-        {
-          window:"November 2026",sortKey:2,weekends:[
-            {date:"6–8 November 2026",tournaments:[
-              {label:"Nations Championship — Round 4",accent:"#3ddc84",matches:[
-                {home:"Ireland",away:"Argentina",venue:"Dublin"},
-                {home:"Italy",away:"South Africa",venue:"TBC, Italy"},
-                {home:"Scotland",away:"New Zealand",venue:"Edinburgh"},
-                {home:"Wales",away:"Japan",venue:"Cardiff"},
-                {home:"France",away:"Fiji",venue:"TBC, France"},
-                {home:"England",away:"Australia",venue:"London"},
-              ]},
-              {label:"Nations Cup — Round 4",accent:"#d4a017",note:"Full schedule TBA",matches:[]},
-            ]},
-            {date:"13–15 November 2026",tournaments:[
-              {label:"Nations Championship — Round 5",accent:"#3ddc84",matches:[
-                {home:"France",away:"South Africa",venue:"Paris"},
-                {home:"Italy",away:"Argentina",venue:"TBC, Italy"},
-                {home:"Wales",away:"New Zealand",venue:"Cardiff"},
-                {home:"England",away:"Japan",venue:"London"},
-                {home:"Ireland",away:"Fiji",venue:"Dublin"},
-                {home:"Scotland",away:"Australia",venue:"Edinburgh"},
-              ]},
-              {label:"Nations Cup — Round 5",accent:"#d4a017",note:"Full schedule TBA",matches:[]},
-            ]},
-            {date:"21 November 2026",tournaments:[
-              {label:"Nations Championship — Round 6",accent:"#3ddc84",matches:[
-                {home:"England",away:"New Zealand",venue:"London"},
-                {home:"Scotland",away:"Japan",venue:"Edinburgh"},
-                {home:"Ireland",away:"South Africa",venue:"Dublin"},
-                {home:"Italy",away:"Fiji",venue:"TBC, Italy"},
-                {home:"France",away:"Argentina",venue:"Paris"},
-                {home:"Wales",away:"Australia",venue:"Cardiff"},
-              ]},
-              {label:"Nations Cup — Round 6",accent:"#d4a017",note:"Full schedule TBA",matches:[]},
-            ]},
-            {date:"27–29 November 2026",special:true,tournaments:[
-              {label:"Nations Championship Finals Weekend · Twickenham",accent:"#d4a017",note:"Grand Final Sunday 29 Nov — 1st North vs 1st South",matches:[]},
-            ]},
-          ],
-        },
         {
           window:"2027 Six Nations",sortKey:3,weekends:[
             {date:"5–6 February 2027",tournaments:[
@@ -4449,62 +4246,11 @@ function NationsChampionship(){
     {name:"Fiji",flag:"🇫🇯",conf:"Pacific"},
     {name:"Japan",flag:"🇯🇵",conf:"Asia"},
   ];
-  const NC_ROUNDS=[
-    {round:"Round 1",date:"Sat 4 July",window:"July",played:true,matches:[
-      {home:"New Zealand",away:"France",hs:34,as:32,venue:"One New Zealand Stadium, Christchurch"},
-      {home:"Australia",away:"Ireland",hs:31,as:33,venue:"Allianz Stadium, Sydney"},
-      {home:"Japan",away:"Italy",hs:27,as:10,venue:"Tokyo Chichibunomiya Stadium"},
-      {home:"Fiji",away:"Wales",hs:24,as:39,venue:"Cardiff City Stadium, Cardiff"},
-      {home:"South Africa",away:"England",hs:45,as:21,venue:"Ellis Park, Johannesburg"},
-      {home:"Argentina",away:"Scotland",hs:38,as:47,venue:"Estadio Mario Alberto Kempes, Córdoba"},
-    ]},
-    {round:"Round 2",date:"Sat 11 July",window:"July",played:true,matches:[
-      {home:"New Zealand",away:"Italy",hs:47,as:17,venue:"Hnry Stadium, Wellington"},
-      {home:"Australia",away:"France",hs:26,as:42,venue:"Suncorp Stadium, Brisbane"},
-      {home:"Japan",away:"Ireland",hs:20,as:36,venue:"Tokyo"},
-      {home:"Fiji",away:"England",hs:8,as:73,venue:"Hill Dickinson Stadium, Liverpool"},
-      {home:"South Africa",away:"Scotland",hs:42,as:28,venue:"Loftus Versfeld, Pretoria"},
-      {home:"Argentina",away:"Wales",hs:35,as:21,venue:"Estadio San Juan del Bicentenario, San Juan"},
-    ]},
-    {round:"Round 3",date:"Sat 18 July",window:"July",played:true,matches:[
-      {home:"Japan",away:"France",hs:15,as:42,venue:"Japan National Stadium, Tokyo"},
-      {home:"New Zealand",away:"Ireland",hs:40,as:21,venue:"Eden Park, Auckland"},
-      {home:"Australia",away:"Italy",hs:57,as:10,venue:"HBF Park, Perth"},
-      {home:"Fiji",away:"Scotland",hs:17,as:33,venue:"Scottish Gas Murrayfield, Edinburgh"},
-      {home:"South Africa",away:"Wales",hs:43,as:0,venue:"Hollywoodbets Kings Park, Durban"},
-      {home:"Argentina",away:"England",hs:24,as:31,venue:"Estadio Único Madre de Ciudades, Santiago del Estero"},
-    ]},
-    {round:"Round 4",date:"6–8 Nov",window:"November",matches:[
-      {home:"Ireland",away:"Argentina",venue:"Aviva Stadium, Dublin"},
-      {home:"Italy",away:"South Africa",venue:"TBC, Italy"},
-      {home:"Scotland",away:"New Zealand",venue:"Scottish Gas Murrayfield, Edinburgh"},
-      {home:"Wales",away:"Japan",venue:"Principality Stadium, Cardiff"},
-      {home:"France",away:"Fiji",venue:"TBC, France"},
-      {home:"England",away:"Australia",venue:"Allianz Stadium, London"},
-    ]},
-    {round:"Round 5",date:"13–15 Nov",window:"November",matches:[
-      {home:"France",away:"South Africa",venue:"Stade de France, Paris"},
-      {home:"Italy",away:"Argentina",venue:"TBC, Italy"},
-      {home:"Wales",away:"New Zealand",venue:"Principality Stadium, Cardiff"},
-      {home:"England",away:"Japan",venue:"Allianz Stadium, London"},
-      {home:"Ireland",away:"Fiji",venue:"Aviva Stadium, Dublin"},
-      {home:"Scotland",away:"Australia",venue:"Scottish Gas Murrayfield, Edinburgh"},
-    ]},
-    {round:"Round 6",date:"Sat 21 Nov",window:"November",matches:[
-      {home:"England",away:"New Zealand",venue:"Allianz Stadium, London"},
-      {home:"Scotland",away:"Japan",venue:"Scottish Gas Murrayfield, Edinburgh"},
-      {home:"Ireland",away:"South Africa",venue:"Aviva Stadium, Dublin"},
-      {home:"Italy",away:"Fiji",venue:"TBC, Italy"},
-      {home:"France",away:"Argentina",venue:"Stade de France, Paris"},
-      {home:"Wales",away:"Australia",venue:"Principality Stadium, Cardiff"},
-    ]},
-  ];
-  // Conference tables built from the results played so far.
-  // 4 pts for a win, 2 for a draw, plus a bonus point for losing by seven or fewer.
-  // World Rugby's four-try bonus is not modelled here (try counts are not in the dataset).
+  // Conference tables built from the six rounds: 4 pts for a win, 2 for a draw, a bonus
+  // point for losing by seven or fewer, plus the try bonuses held in NC_TRY_BONUS.
   const buildTable=(teams)=>{
     const t={};
-    teams.forEach(x=>{t[x.name]={...x,p:0,w:0,d:0,l:0,pf:0,pa:0,pts:0};});
+    teams.forEach(x=>{t[x.name]={...x,p:0,w:0,d:0,l:0,pf:0,pa:0,pts:NC_TRY_BONUS[x.name]};});
     NC_ROUNDS.filter(r=>r.played).forEach(r=>r.matches.forEach(m=>{
       const h=t[m.home], a=t[m.away];
       [[h,m.hs,m.as],[a,m.as,m.hs]].forEach(([row,f,ag])=>{
@@ -4526,11 +4272,11 @@ function NationsChampionship(){
           <div style={{width:48,height:48,borderRadius:10,background:"rgba(61,220,132,0.12)",border:"1px solid rgba(61,220,132,0.3)",display:"flex",alignItems:"center",justifyContent:"center"}}><Globe2 size={24} aria-hidden="true" color="#3ddc84"/></div>
           <div>
             <h2 style={{margin:0,fontSize:26,fontWeight:700,fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",color:"#f8fafc",letterSpacing:"0.02em"}}>World Rugby Nations Championship 2026</h2>
-            <p style={{margin:"4px 0 0",fontSize:13,color:"#94a3b8"}}>Inaugural edition · 12 nations · North vs South · July window complete (rounds 1–3) · November window and Twickenham Grand Final to come</p>
+            <p style={{margin:"4px 0 0",fontSize:13,color:"#94a3b8"}}>Inaugural edition · 12 nations · North vs South · Complete · Champions: France</p>
           </div>
         </div>
         <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:16}}>
-          {[["🗓️","4 Jul – 29 Nov","Tournament window"],["🏆","Grand Final","29 Nov, Twickenham"],["🌍","12 Teams","6 North, 6 South"],["🔄","6 Rounds","Cross-conference only"],["🎯","Finals Weekend","27–29 November"],["⚡","Inaugural","First ever edition"]].map(([icon,val,lbl],i)=>(
+          {[["🗓️","4 Jul – 29 Nov","Tournament window"],["🏆","France","Champions"],["🌍","12 Teams","6 North, 6 South"],["🔄","6 Rounds","Cross-conference only"],["🎯","Finals Weekend","27–29 November"],["⚡","Inaugural","First ever edition"]].map(([icon,val,lbl],i)=>(
             <div key={i} style={{padding:"8px 14px",borderRadius:8,background:"rgba(255,255,255,0.03)",border:"1px solid rgba(255,255,255,0.07)",display:"flex",flexDirection:"column",alignItems:"center",minWidth:100}}>
               <Glyph value={icon} size={16}/>
               <span style={{fontSize:12,fontWeight:700,color:"#f8fafc",marginTop:2}}>{val}</span>
@@ -4543,7 +4289,7 @@ function NationsChampionship(){
       {/* About */}
       <div style={{padding:"16px 20px",borderRadius:12,background:"rgba(61,220,132,0.05)",border:"1px solid rgba(61,220,132,0.15)",marginBottom:28}}>
         <div style={{fontSize:11,fontWeight:700,color:"#3ddc84",fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",letterSpacing:"0.1em",marginBottom:6}}>What is the Nations Championship?</div>
-        <p style={{fontSize:13,color:"#94a3b8",lineHeight:1.6,margin:0}}>The World Rugby Nations Championship is the biggest change to international rugby in a generation. The <strong style={{color:"#f8fafc"}}>top 12 nations</strong> are split into two conferences — the Six Nations (North) and a Rest of World conference featuring the Rugby Championship nations plus Fiji and Japan (South). Every team plays <strong style={{color:"#f8fafc"}}>six cross-conference matches</strong> across the July and November windows, with conference leaders meeting in a <strong style={{color:"#f8fafc"}}>Grand Final at Twickenham on 29 November 2026</strong>.</p>
+        <p style={{fontSize:13,color:"#94a3b8",lineHeight:1.6,margin:0}}>The World Rugby Nations Championship is the biggest change to international rugby in a generation. The <strong style={{color:"#f8fafc"}}>top 12 nations</strong> are split into two conferences — the Six Nations (North) and a Rest of World conference featuring the Rugby Championship nations plus Fiji and Japan (South). Every team plays <strong style={{color:"#f8fafc"}}>six cross-conference matches</strong> across the July and November windows, with conference leaders meeting in the <strong style={{color:"#f8fafc"}}>Grand Final at Twickenham on 29 November 2026</strong>.</p>
       </div>
 
       {/* Format + Points */}
@@ -4595,17 +4341,17 @@ function NationsChampionship(){
                 ))}
               </tbody>
             </table>
-            <div style={{padding:"8px 12px",fontSize:10,color:"#475569",borderTop:"1px solid rgba(255,255,255,0.04)",fontStyle:"italic"}}>After the July window (rounds 1–3) · 4 pts win, 2 draw, +1 for losing by ≤7 · try bonuses not included</div>
+            <div style={{padding:"8px 12px",fontSize:10,color:"#475569",borderTop:"1px solid rgba(255,255,255,0.04)",fontStyle:"italic"}}>Final table after six rounds, before finals weekend · bonus points included</div>
           </div>
         ))}
       </div>
 
       {/* Fixtures by window */}
-      {["July","November"].map(win=>(
+      {["November","July"].map(win=>(
         <div key={win} style={{marginBottom:28}}>
           <div style={{fontSize:18,fontWeight:700,fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",color:"#f8fafc",letterSpacing:"0.02em",marginBottom:4}}>{win} 2026 Window</div>
-          <p style={{fontSize:13,color:"#94a3b8",marginBottom:20}}>{win==="July"?"Rounds 1–3 · Played 4–18 July · South Africa lead the South on points difference from New Zealand; France lead the North":"Rounds 4–6 · South teams return legs in Europe"}</p>
-          {NC_ROUNDS.filter(r=>r.window===win).map((round,ri)=>(
+          <p style={{fontSize:13,color:"#94a3b8",marginBottom:20}}>{win==="July"?"Rounds 1–3 · Played 4–18 July":"Rounds 4–6 and finals weekend · Played 6–29 November · France topped the North, South Africa topped the South on points difference from New Zealand"}</p>
+          {[...NC_ROUNDS,NC_FINALS].filter(r=>r.window===win).reverse().map((round,ri)=>(
             <div key={ri} style={{marginBottom:18}}>
               <div style={{fontSize:11,fontWeight:700,color:"#d4a017",fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",letterSpacing:"0.1em",marginBottom:8}}>{round.round} — {round.date}</div>
               <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(320px,1fr))",gap:6}}>
@@ -4630,7 +4376,7 @@ function NationsChampionship(){
       {/* Finals Weekend */}
       <div style={{padding:"20px 24px",borderRadius:12,background:"rgba(212,160,23,0.06)",border:"1px solid rgba(212,160,23,0.2)"}}>
         <div style={{fontSize:14,fontWeight:700,color:"#d4a017",fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:8}}><MapPin size={13} aria-hidden="true" style={{verticalAlign:"-2px",marginRight:5}}/>Finals Weekend — 27–29 November · Allianz Stadium, Twickenham</div>
-        <p style={{fontSize:13,color:"#94a3b8",margin:0}}>The top team from the North Conference and the top team from the South Conference meet in the <strong style={{color:"#f8fafc"}}>Grand Final on Sunday 29 November</strong>. Support matches on 27 and 28 November settle final rankings within each conference. The first-ever Nations Championship champion will be crowned in London.</p>
+        <p style={{fontSize:13,color:"#94a3b8",margin:0}}><strong style={{color:"#f8fafc"}}>France beat South Africa 40–34</strong> in the Grand Final on Sunday 29 November to become the first Nations Championship winners. New Zealand beat England 26–8 for third place. Ireland beat Australia for fifth, Argentina beat Scotland for seventh, Wales beat Japan for ninth and Italy beat Fiji for eleventh.</p>
       </div>
     </div>
   );
@@ -4654,49 +4400,14 @@ function NationsCup(){
     {name:"Zimbabwe",flag:"🇿🇼",conf:"Africa"},
   ];
 
-  // July window (Americas leg) — played 4–19 July 2026.
-  // Three round-three scorelines are still to be confirmed; those matches carry a
-  // winner only and contribute to W/L and points but not to points for/against.
-  const JULY_FIXTURES=[
-    {date:"4–5 Jul · Round 1",matches:[
-      {home:"Uruguay 🇺🇾",away:"Georgia 🇬🇪",hs:34,as:41,venue:"Montevideo",note:"Inaugural match"},
-      {home:"USA 🇺🇸",away:"Portugal 🇵🇹",hs:30,as:29,venue:"Cary, NC"},
-      {home:"Canada 🇨🇦",away:"Spain 🇪🇸",hs:42,as:42,venue:"Edmonton"},
-      {home:"Chile 🇨🇱",away:"Romania 🇷🇴",hs:48,as:31,venue:"Santiago"},
-      {home:"Samoa 🇼🇸",away:"Hong Kong China 🇭🇰",hs:66,as:19,venue:"Apia"},
-      {home:"Tonga 🇹🇴",away:"Zimbabwe 🇿🇼",hs:36,as:26,venue:"Nuku'alofa"},
-    ]},
-    {date:"11–12 Jul · Round 2",matches:[
-      {home:"Uruguay 🇺🇾",away:"Romania 🇷🇴",hs:36,as:36,venue:"Montevideo"},
-      {home:"USA 🇺🇸",away:"Zimbabwe 🇿🇼",hs:31,as:15,venue:"Denver"},
-      {home:"Canada 🇨🇦",away:"Portugal 🇵🇹",hs:14,as:38,venue:"Winnipeg"},
-      {home:"Chile 🇨🇱",away:"Hong Kong China 🇭🇰",hs:38,as:17,venue:"Santiago"},
-      {home:"Samoa 🇼🇸",away:"Georgia 🇬🇪",hs:12,as:33,venue:"Apia"},
-      {home:"Tonga 🇹🇴",away:"Spain 🇪🇸",hs:19,as:32,venue:"Nuku'alofa"},
-    ]},
-    {date:"18–19 Jul · Round 3",matches:[
-      {home:"Uruguay 🇺🇾",away:"Hong Kong China 🇭🇰",hs:40,as:42,venue:"Montevideo"},
-      {home:"Samoa 🇼🇸",away:"Romania 🇷🇴",hs:37,as:38,venue:"Apia"},
-      {home:"Chile 🇨🇱",away:"Georgia 🇬🇪",hs:22,as:49,venue:"Santiago"},
-      {home:"USA 🇺🇸",away:"Spain 🇪🇸",winner:"USA 🇺🇸",venue:"Charlotte",note:"Score to be confirmed"},
-      {home:"Canada 🇨🇦",away:"Zimbabwe 🇿🇼",winner:"Canada 🇨🇦",venue:"Edmonton",note:"Score to be confirmed"},
-      {home:"Tonga 🇹🇴",away:"Portugal 🇵🇹",winner:"Portugal 🇵🇹",venue:"Nuku'alofa",note:"Score to be confirmed"},
-    ]},
-  ];
-
-  // 4 pts for a win, 2 for a draw, +1 for losing by seven or fewer.
-  // World Rugby's four-try bonus point is not modelled (try counts are not in the dataset).
+  // 4 pts for a win, 2 for a draw, +1 for losing by seven or fewer, plus the try
+  // bonuses held in CUP_TRY_BONUS.
   const buildTable=(teams)=>{
     const strip=n=>n.replace(/[^A-Za-z ]/g,"").trim();
     const t={};
-    teams.forEach(x=>{t[x.name]={...x,p:0,w:0,d:0,l:0,pf:0,pa:0,pts:0};});
-    JULY_FIXTURES.forEach(r=>r.matches.forEach(m=>{
+    teams.forEach(x=>{t[x.name]={...x,p:0,w:0,d:0,l:0,pf:0,pa:0,pts:CUP_TRY_BONUS[x.name]};});
+    CUP_ROUNDS.forEach(r=>r.matches.forEach(m=>{
       const h=t[strip(m.home)], a=t[strip(m.away)];
-      if(m.winner){
-        const w=strip(m.winner);
-        [h,a].forEach(row=>{ if(!row) return; row.p++; if(row.name===w){row.w++;row.pts+=4;} else row.l++; });
-        return;
-      }
       [[h,m.hs,m.as],[a,m.as,m.hs]].forEach(([row,f,ag])=>{
         if(!row) return;
         row.p++; row.pf+=f; row.pa+=ag;
@@ -4716,7 +4427,7 @@ function NationsCup(){
           <div style={{width:48,height:48,borderRadius:10,background:"rgba(212,160,23,0.12)",border:"1px solid rgba(212,160,23,0.3)",display:"flex",alignItems:"center",justifyContent:"center"}}><Globe2 size={24} aria-hidden="true" color="#d4a017"/></div>
           <div>
             <h2 style={{margin:0,fontSize:26,fontWeight:700,fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",color:"#f8fafc",letterSpacing:"0.02em"}}>World Rugby Nations Cup 2026</h2>
-            <p style={{margin:"4px 0 0",fontSize:13,color:"#94a3b8"}}>Inaugural edition · 12 nations · All RWC 2027 qualified · July window complete · November return leg to come</p>
+            <p style={{margin:"4px 0 0",fontSize:13,color:"#94a3b8"}}>Inaugural edition · 12 nations · All RWC 2027 qualified · Complete · Pool champions: USA and Georgia</p>
           </div>
         </div>
 
@@ -4785,36 +4496,32 @@ function NationsCup(){
                 ))}
               </tbody>
             </table>
-            <div style={{padding:"8px 12px",fontSize:10,color:"#475569",borderTop:"1px solid rgba(255,255,255,0.04)",fontStyle:"italic"}}>After the July window (rounds 1–3) · 4 pts win, 2 draw, +1 for losing by ≤7 · try bonuses not included</div>
+            <div style={{padding:"8px 12px",fontSize:10,color:"#475569",borderTop:"1px solid rgba(255,255,255,0.04)",fontStyle:"italic"}}>Final table after six rounds · bonus points included</div>
           </div>
         ))}
       </div>
 
-      {/* July 2026 fixtures */}
+      {/* Results */}
       <div style={{marginBottom:8}}>
-        <div style={{fontSize:18,fontWeight:700,fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",color:"#f8fafc",letterSpacing:"0.02em",marginBottom:4}}>July 2026 Results</div>
-        <p style={{fontSize:13,color:"#94a3b8",marginBottom:20}}>Inaugural window, played 4–19 July — Georgia and the USA came through the Americas & Pacific leg unbeaten. Return fixtures follow in November.</p>
-        {JULY_FIXTURES.map((round,ri)=>(
+        <div style={{fontSize:18,fontWeight:700,fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",color:"#f8fafc",letterSpacing:"0.02em",marginBottom:4}}>2026 Results</div>
+        <p style={{fontSize:13,color:"#94a3b8",marginBottom:20}}>Played 4–19 July and 6–21 November, latest results first. Georgia won all six matches. The USA lost only to Georgia, on the final weekend.</p>
+        {[...CUP_ROUNDS].reverse().map((round,ri)=>(
           <div key={ri} style={{marginBottom:18}}>
             <div style={{fontSize:11,fontWeight:700,color:"#d4a017",fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",letterSpacing:"0.1em",marginBottom:8}}>
-              Round {ri+1} — {round.date} {ri===0?" Inaugural round":""}
+              {round.label} — {round.date}
             </div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:6}}>
               {round.matches.map((m,mi)=>(
-                <div key={mi} style={{display:"flex",alignItems:"center",gap:8,padding:"10px 14px",borderRadius:8,background:ri===0&&mi===0?"rgba(212,160,23,0.07)":"rgba(255,255,255,0.02)",border:"1px solid "+(ri===0&&mi===0?"rgba(212,160,23,0.25)":"rgba(255,255,255,0.05)")}}>
-                  <div style={{flex:1,textAlign:"right",fontSize:12,fontWeight:(typeof m.hs==="number"&&m.hs>m.as)||m.winner===m.home?700:600,color:(typeof m.hs==="number"&&m.hs<m.as)||(m.winner&&m.winner!==m.home)?"#94a3b8":"#f8fafc"}}>{m.home}</div>
-                  <div style={{padding:"3px 10px",borderRadius:6,background:"rgba(26,95,58,0.1)",fontSize:typeof m.hs==="number"?11:10,fontWeight:700,color:typeof m.hs==="number"?"#d4a017":"#94a3b8",fontFamily:typeof m.hs==="number"?"'JetBrains Mono',monospace":undefined,whiteSpace:"nowrap"}}>{typeof m.hs==="number"?`${m.hs}–${m.as}`:m.winner?"won":"vs"}</div>
-                  <div style={{flex:1,fontSize:12,fontWeight:(typeof m.as==="number"&&m.as>m.hs)||m.winner===m.away?700:600,color:(typeof m.as==="number"&&m.as<m.hs)||(m.winner&&m.winner!==m.away)?"#94a3b8":"#f8fafc"}}>{m.away}</div>
+                <div key={mi} style={{display:"flex",alignItems:"center",gap:8,padding:"10px 14px",borderRadius:8,background:m.note==="Inaugural match"?"rgba(212,160,23,0.07)":"rgba(255,255,255,0.02)",border:"1px solid "+(m.note==="Inaugural match"?"rgba(212,160,23,0.25)":"rgba(255,255,255,0.05)")}}>
+                  <div style={{flex:1,textAlign:"right",fontSize:12,fontWeight:(typeof m.hs==="number"&&m.hs>m.as)?700:600,color:(typeof m.hs==="number"&&m.hs<m.as)?"#94a3b8":"#f8fafc"}}>{m.home}</div>
+                  <div style={{padding:"3px 10px",borderRadius:6,background:"rgba(26,95,58,0.1)",fontSize:typeof m.hs==="number"?11:10,fontWeight:700,color:typeof m.hs==="number"?"#d4a017":"#94a3b8",fontFamily:typeof m.hs==="number"?"'JetBrains Mono',monospace":undefined,whiteSpace:"nowrap"}}>{typeof m.hs==="number"?`${m.hs}–${m.as}`:"vs"}</div>
+                  <div style={{flex:1,fontSize:12,fontWeight:(typeof m.as==="number"&&m.as>m.hs)?700:600,color:(typeof m.as==="number"&&m.as<m.hs)?"#94a3b8":"#f8fafc"}}>{m.away}</div>
                   <div style={{fontSize:10,color:"#64748b",whiteSpace:"nowrap"}}>{m.venue}{m.note?` · ${m.note}`:""}</div>
                 </div>
               ))}
             </div>
           </div>
         ))}
-        <div style={{padding:"10px 14px",borderRadius:8,background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.06)",marginTop:8}}>
-          <div style={{fontSize:11,fontWeight:700,color:"#94a3b8",fontFamily:"'Barlow Condensed',sans-serif",textTransform:"uppercase",letterSpacing:"0.08em"}}>November 2026 Window</div>
-          <div style={{fontSize:12,color:"#64748b",marginTop:4}}>Return fixtures hosted in Europe and Asia — 3 matches per team. Full schedule TBA. Tournament concludes 21 November 2026.</div>
-        </div>
       </div>
     </div>
   );

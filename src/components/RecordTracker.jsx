@@ -7,21 +7,21 @@ import { Trophy, LayoutGrid, BarChart3 } from 'lucide-react';
 const RECORDS = [
   // Rugby Union
   { id: 'r1',  sport: 'rugby',     category: 'Team',    record: 'Most Rugby World Cup wins',           holder: 'New Zealand',        value: '4 titles', year: '2015', flag: '🇳🇿', numeric: 4 },
-  { id: 'r2',  sport: 'rugby',     category: 'Team',    record: 'Most Six Nations titles (outright)',   holder: 'Wales',              value: '28 titles', year: '2022', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿', numeric: 28 },
+  { id: 'r2',  sport: 'rugby',     category: 'Team',    record: 'Most Six Nations titles (outright)',   holder: 'England',              value: '29 titles', year: '2020', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', numeric: 29 },
   { id: 'r3',  sport: 'rugby',     category: 'Team',    record: 'Highest RWC score',                   holder: 'NZ vs Japan',        value: '145–17', year: '1995', flag: '🏉', numeric: 145 },
-  { id: 'r4',  sport: 'rugby',     category: 'Player',  record: 'Most international tries',            holder: 'Brian O\'Driscoll',  value: '83 tries', year: '2011', flag: '🇮🇪', numeric: 83 },
+  { id: 'r4',  sport: 'rugby',     category: 'Player',  record: 'Most international tries',            holder: 'Daisuke Ohata',  value: '69 tries', year: '2006', flag: '🇯🇵', numeric: 69 },
   // Football
   { id: 'f1',  sport: 'football',  category: 'Team',    record: 'Most FIFA World Cup wins',            holder: 'Brazil',             value: '5 titles', year: '2002', flag: '🇧🇷', numeric: 5 },
-  { id: 'f2',  sport: 'football',  category: 'Team',    record: 'Most consecutive WC appearances',     holder: 'Brazil',             value: '22 WCs',  year: '2022', flag: '🇧🇷', numeric: 22 },
-  { id: 'f3',  sport: 'football',  category: 'Player',  record: 'Most WC goals (men)',                 holder: 'Miroslav Klose',     value: '16 goals', year: '2014', flag: '🇩🇪', numeric: 16 },
-  { id: 'f4',  sport: 'football',  category: 'Player',  record: 'Most WC appearances',                holder: 'Lothar Matthäus',    value: '25 games', year: '1998', flag: '🇩🇪', numeric: 25 },
+  { id: 'f2',  sport: 'football',  category: 'Team',    record: 'Most consecutive WC appearances',     holder: 'Brazil',             value: '23 WCs',  year: '2026', flag: '🇧🇷', numeric: 23 },
+  { id: 'f3',  sport: 'football',  category: 'Player',  record: 'Most WC goals (men)',                 holder: 'Kylian Mbappé',     value: '22 goals', year: '2026', flag: '🇫🇷', numeric: 22 },
+  { id: 'f4',  sport: 'football',  category: 'Player',  record: 'Most WC appearances',                holder: 'Lionel Messi',    value: '34 games', year: '2026', flag: '🇦🇷', numeric: 34 },
   // Olympics
   { id: 'o1',  sport: 'olympics',  category: 'Nation',  record: 'Most Summer Olympic gold medals (all time)', holder: 'United States', value: '1,061 golds', year: '2024', flag: '🇺🇸', numeric: 1061 },
   { id: 'o2',  sport: 'olympics',  category: 'Athlete', record: 'Most Olympic gold medals (individual)', holder: 'Michael Phelps', value: '23 golds', year: '2016', flag: '🇺🇸', numeric: 23 },
   { id: 'o3',  sport: 'olympics',  category: 'Nation',  record: 'Most golds in one Games',             holder: 'USA 1984',           value: '83 golds', year: '1984', flag: '🇺🇸', numeric: 83 },
   // Athletics
   { id: 'a1',  sport: 'athletics', category: 'Running', record: "100m Men's World Record",             holder: 'Usain Bolt',         value: '9.58s',    year: '2009', flag: '🇯🇲', numeric: 9.58 },
-  { id: 'a2',  sport: 'athletics', category: 'Running', record: "Marathon Men's World Record",         holder: 'Kelvin Kiptum',      value: '2:00:35',  year: '2023', flag: '🇰🇪', numeric: 120.58 },
+  { id: 'a2',  sport: 'athletics', category: 'Running', record: "Marathon Men's World Record",         holder: 'Sabastian Sawe',      value: '1:59:30',  year: '2026', flag: '🇰🇪', numeric: 119.5 },
   { id: 'a3',  sport: 'athletics', category: 'Running', record: "200m Men's World Record",             holder: 'Usain Bolt',         value: '19.19s',   year: '2009', flag: '🇯🇲', numeric: 19.19 },
   { id: 'a4',  sport: 'athletics', category: 'Jump',    record: "Long Jump Men's World Record",        holder: 'Mike Powell',        value: '8.95m',    year: '1991', flag: '🇺🇸', numeric: 8.95 },
   // Cricket
@@ -37,7 +37,7 @@ const RECORDS = [
   { id: 'cy1', sport: 'cycling',   category: 'Grand Tour', record: 'Most Tour de France wins',        holder: 'Lance Armstrong†',   value: '7 titles*', year: '2005', flag: '🇺🇸', numeric: 7 },
   { id: 'cy2', sport: 'cycling',   category: 'Grand Tour', record: 'Most Grand Tour wins (legitimate)', holder: 'Eddy Merckx',      value: '11 titles', year: '1974', flag: '🇧🇪', numeric: 11 },
   // Rugby League
-  { id: 'rl1', sport: 'rugby-league', category: 'Team', record: 'Most Rugby League World Cup wins',   holder: 'Australia',          value: '12 titles', year: '2017', flag: '🇦🇺', numeric: 12 },
+  { id: 'rl1', sport: 'rugby-league', category: 'Team', record: 'Most Rugby League World Cup wins',   holder: 'Australia',          value: '13 titles', year: '2026', flag: '🇦🇺', numeric: 13 },
   // Eurovision
   { id: 'e1',  sport: 'eurovision', category: 'Country', record: 'Most Eurovision wins',               holder: 'Ireland & Sweden',   value: '7 wins',   year: '1996', flag: '🇮🇪', numeric: 7 },
   { id: 'e2',  sport: 'eurovision', category: 'Score',   record: 'Highest Eurovision score',           holder: 'Ukraine 2022',       value: '631 pts',  year: '2022', flag: '🇺🇦', numeric: 631 },

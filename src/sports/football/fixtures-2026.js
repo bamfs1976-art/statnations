@@ -1,41 +1,46 @@
-// Upcoming men's international fixtures after the 2026 FIFA World Cup.
-// The World Cup (11 June – 19 July 2026, won by Spain) is now complete — every
-// match from that tournament lives in the results dataset (public/data/football-all.json).
+// Upcoming men's international fixtures. Results live in public/data/football-all.json.
 //
-// Next up: the 2026/27 UEFA Nations League league phase, played across a long
-// September/October window (24 Sept – 6 Oct) and a November window (12–17 Nov).
-// Matchday 1: 24–26 Sep · MD2: 27–29 Sep · MD3: 1–3 Oct · MD4: 4–6 Oct
-// MD5: 12–14 Nov · MD6: 15–17 Nov
+// The 2026/27 UEFA Nations League league phase finished on 17 November 2026.
+// Next up: the March 2027 window, with the Nations League quarter-finals
+// (25–30 March) and the first rounds of UEFA Euro 2028 qualifying (from 26 March).
 //
-// League A groups: A1 France, Italy, Belgium, Türkiye · A2 Germany, Netherlands,
-// Serbia, Greece · A3 Spain, Croatia, England, Czechia · A4 Portugal, Denmark,
-// Norway, Wales. Scotland are in League B, Group B1 with Switzerland, Slovenia
-// and North Macedonia.
+// Quarter-finals: Spain v France, Norway v England, Netherlands v Portugal and
+// Belgium v Germany. Wales and the Republic of Ireland are in the promotion and
+// relegation play-offs in the same window and start Euro qualifying later.
+// England, Wales, Scotland and the Republic of Ireland co-host Euro 2028.
 //
-// Only fixtures with confirmed dates are listed below.
+// Only fixtures with confirmed dates are listed below. Venues are left blank
+// where UEFA's list had not named one at the last update (30 December 2026).
 
 export var FIXTURES_2026 = [
-  // ── September 2026 — Nations League matchdays 1 & 2 ─────────────────────────
-  {date:"2026-09-24",home:"Portugal",away:"Wales",tournament:"UEFA Nations League",group:"League A, Group 4 — MD1",venue:"",city:"Portugal"},
-  {date:"2026-09-26",home:"England",away:"Spain",tournament:"UEFA Nations League",group:"League A, Group 3 — MD1",venue:"Wembley Stadium",city:"London"},
-  {date:"2026-09-26",home:"Slovenia",away:"Scotland",tournament:"UEFA Nations League",group:"League B, Group 1 — MD1",venue:"",city:"Slovenia"},
-  {date:"2026-09-27",home:"Denmark",away:"Wales",tournament:"UEFA Nations League",group:"League A, Group 4 — MD2",venue:"",city:"Denmark"},
-  {date:"2026-09-29",home:"Czechia",away:"England",tournament:"UEFA Nations League",group:"League A, Group 3 — MD2",venue:"",city:"Czechia"},
-  {date:"2026-09-29",home:"Scotland",away:"Switzerland",tournament:"UEFA Nations League",group:"League B, Group 1 — MD2",venue:"Hampden Park",city:"Glasgow"},
+  // ── March 2027 — Nations League quarter-finals and Euro 2028 qualifying ─────
+  {date:"2027-03-25",home:"Spain",away:"France",tournament:"UEFA Nations League",group:"Quarter-final, first leg",venue:"Mestalla",city:"Valencia"},
+  {date:"2027-03-25",home:"Belgium",away:"Germany",tournament:"UEFA Nations League",group:"Quarter-final, first leg",venue:"King Baudouin Stadium",city:"Brussels"},
+  {date:"2027-03-26",home:"Malta",away:"Scotland",tournament:"Euro 2028 qualifier",group:"Group J",venue:"",city:"Malta"},
+  {date:"2027-03-26",home:"Northern Ireland",away:"Montenegro",tournament:"Euro 2028 qualifier",group:"Group G",venue:"",city:"Northern Ireland"},
+  {date:"2027-03-27",home:"Norway",away:"England",tournament:"UEFA Nations League",group:"Quarter-final, first leg",venue:"Ullevaal Stadion",city:"Oslo"},
+  {date:"2027-03-27",home:"Netherlands",away:"Portugal",tournament:"UEFA Nations League",group:"Quarter-final, first leg",venue:"De Kuip",city:"Rotterdam"},
+  {date:"2027-03-28",home:"France",away:"Spain",tournament:"UEFA Nations League",group:"Quarter-final, second leg",venue:"Stade de France",city:"Saint-Denis"},
+  {date:"2027-03-28",home:"Germany",away:"Belgium",tournament:"UEFA Nations League",group:"Quarter-final, second leg",venue:"Westfalenstadion",city:"Dortmund"},
+  {date:"2027-03-29",home:"Scotland",away:"Latvia",tournament:"Euro 2028 qualifier",group:"Group J",venue:"",city:"Scotland"},
+  {date:"2027-03-29",home:"Lithuania",away:"Northern Ireland",tournament:"Euro 2028 qualifier",group:"Group G",venue:"",city:"Lithuania"},
+  {date:"2027-03-30",home:"England",away:"Norway",tournament:"UEFA Nations League",group:"Quarter-final, second leg",venue:"Wembley Stadium",city:"London"},
+  {date:"2027-03-30",home:"Portugal",away:"Netherlands",tournament:"UEFA Nations League",group:"Quarter-final, second leg",venue:"Estádio do Dragão",city:"Porto"},
 
-  // ── October 2026 — Nations League matchdays 3 & 4 ──────────────────────────
-  {date:"2026-10-01",home:"Wales",away:"Norway",tournament:"UEFA Nations League",group:"League A, Group 4 — MD3",venue:"",city:"Cardiff"},
-  {date:"2026-10-03",home:"Croatia",away:"England",tournament:"UEFA Nations League",group:"League A, Group 3 — MD3 (behind closed doors)",venue:"",city:"Croatia"},
-  {date:"2026-10-03",home:"North Macedonia",away:"Scotland",tournament:"UEFA Nations League",group:"League B, Group 1 — MD3",venue:"",city:"North Macedonia"},
-  {date:"2026-10-04",home:"Wales",away:"Denmark",tournament:"UEFA Nations League",group:"League A, Group 4 — MD4",venue:"",city:"Cardiff"},
-  {date:"2026-10-06",home:"England",away:"Czechia",tournament:"UEFA Nations League",group:"League A, Group 3 — MD4",venue:"Wembley Stadium",city:"London"},
-  {date:"2026-10-06",home:"Scotland",away:"Slovenia",tournament:"UEFA Nations League",group:"League B, Group 1 — MD4",venue:"Hampden Park",city:"Glasgow"},
+  // ── June 2027 — Euro 2028 qualifying ─────────────────────────
+  {date:"2027-06-11",home:"Scotland",away:"Switzerland",tournament:"Euro 2028 qualifier",group:"Group J",venue:"",city:"Scotland"},
+  {date:"2027-06-12",home:"Luxembourg",away:"Northern Ireland",tournament:"Euro 2028 qualifier",group:"Group G",venue:"",city:"Luxembourg"},
+  {date:"2027-06-14",home:"Denmark",away:"Scotland",tournament:"Euro 2028 qualifier",group:"Group J",venue:"",city:"Denmark"},
 
-  // ── November 2026 — Nations League matchdays 5 & 6 ─────────────────────────
-  {date:"2026-11-12",home:"England",away:"Croatia",tournament:"UEFA Nations League",group:"League A, Group 3 — MD5",venue:"Wembley Stadium",city:"London"},
-  {date:"2026-11-13",home:"Scotland",away:"North Macedonia",tournament:"UEFA Nations League",group:"League B, Group 1 — MD5",venue:"Hampden Park",city:"Glasgow"},
-  {date:"2026-11-14",home:"Norway",away:"Wales",tournament:"UEFA Nations League",group:"League A, Group 4 — MD5",venue:"",city:"Norway"},
-  {date:"2026-11-15",home:"Spain",away:"England",tournament:"UEFA Nations League",group:"League A, Group 3 — MD6",venue:"",city:"Spain"},
-  {date:"2026-11-16",home:"Switzerland",away:"Scotland",tournament:"UEFA Nations League",group:"League B, Group 1 — MD6",venue:"",city:"Switzerland"},
-  {date:"2026-11-17",home:"Wales",away:"Portugal",tournament:"UEFA Nations League",group:"League A, Group 4 — MD6",venue:"",city:"Cardiff"},
+  // ── September to November 2027 — Euro 2028 qualifying ─────────────────────────
+  {date:"2027-09-23",home:"Latvia",away:"Scotland",tournament:"Euro 2028 qualifier",group:"Group J",venue:"",city:"Latvia"},
+  {date:"2027-09-24",home:"Montenegro",away:"Northern Ireland",tournament:"Euro 2028 qualifier",group:"Group G",venue:"",city:"Montenegro"},
+  {date:"2027-09-25",home:"Cyprus",away:"Wales",tournament:"Euro 2028 qualifier",group:"Group F",venue:"",city:"Cyprus"},
+  {date:"2027-09-28",home:"Georgia",away:"Wales",tournament:"Euro 2028 qualifier",group:"Group F",venue:"",city:"Georgia"},
+  {date:"2027-09-30",home:"Scotland",away:"Denmark",tournament:"Euro 2028 qualifier",group:"Group J",venue:"",city:"Scotland"},
+  {date:"2027-10-03",home:"Switzerland",away:"Scotland",tournament:"Euro 2028 qualifier",group:"Group J",venue:"",city:"Switzerland"},
+  {date:"2027-10-04",home:"Northern Ireland",away:"Lithuania",tournament:"Euro 2028 qualifier",group:"Group G",venue:"",city:"Northern Ireland"},
+  {date:"2027-10-05",home:"Wales",away:"Cyprus",tournament:"Euro 2028 qualifier",group:"Group F",venue:"",city:"Wales"},
+  {date:"2027-11-12",home:"Scotland",away:"Malta",tournament:"Euro 2028 qualifier",group:"Group J",venue:"",city:"Scotland"},
+  {date:"2027-11-16",home:"Northern Ireland",away:"Luxembourg",tournament:"Euro 2028 qualifier",group:"Group G",venue:"",city:"Northern Ireland"},
 ];

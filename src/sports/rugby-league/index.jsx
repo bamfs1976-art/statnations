@@ -441,16 +441,17 @@ const WC_WINNERS = [
   { year: 1992, winner: 'Australia', nation: 'AUS' },
   { year: 1995, winner: 'Australia', nation: 'AUS' },
   { year: 2000, winner: 'Australia', nation: 'AUS' },
-  { year: 2008, winner: 'Australia', nation: 'AUS' },
+  { year: 2008, winner: 'New Zealand', nation: 'NZL' },
   { year: 2013, winner: 'Australia', nation: 'AUS' },
   { year: 2017, winner: 'Australia', nation: 'AUS' },
   { year: 2022, winner: 'Australia', nation: 'AUS' },
+  { year: 2026, winner: 'Australia', nation: 'AUS' },
 ];
 
 const WC_TITLES = [
-  { nation: 'Australia', wins: 12 },
+  { nation: 'Australia', wins: 13 },
   { nation: 'Great Britain', wins: 3 },
-  { nation: 'New Zealand', wins: 0 },
+  { nation: 'New Zealand', wins: 1 },
   { nation: 'England', wins: 0 },
   { nation: 'France', wins: 0 },
 ];
@@ -463,14 +464,14 @@ const SL_WINNERS = [
   { year: 2002, winner: 'St Helens' },
   { year: 2003, winner: 'Bradford Bulls' },
   { year: 2004, winner: 'Leeds Rhinos' },
-  { year: 2005, winner: 'Leeds Rhinos' },
+  { year: 2005, winner: 'Bradford Bulls' },
   { year: 2006, winner: 'St Helens' },
   { year: 2007, winner: 'Leeds Rhinos' },
   { year: 2008, winner: 'Leeds Rhinos' },
   { year: 2009, winner: 'Leeds Rhinos' },
   { year: 2010, winner: 'Wigan Warriors' },
   { year: 2011, winner: 'Leeds Rhinos' },
-  { year: 2012, winner: 'Wigan Warriors' },
+  { year: 2012, winner: 'Leeds Rhinos' },
   { year: 2013, winner: 'Wigan Warriors' },
   { year: 2014, winner: 'St Helens' },
   { year: 2015, winner: 'Leeds Rhinos' },
@@ -484,14 +485,16 @@ const SL_WINNERS = [
   { year: 2023, winner: 'Wigan Warriors' },
   { year: 2024, winner: 'Wigan Warriors' },
   { year: 2025, winner: 'Hull KR' },
+  { year: 2026, winner: 'Wakefield Trinity' },
 ];
 
 const SL_TITLES = [
-  { club: 'Wigan Warriors', titles: 8, color: '#ef4444' },
+  { club: 'St Helens', titles: 9, color: '#3b82f6' },
   { club: 'Leeds Rhinos', titles: 8, color: '#f59e0b' },
-  { club: 'St Helens', titles: 8, color: '#3b82f6' },
-  { club: 'Bradford Bulls', titles: 2, color: '#8b5cf6' },
+  { club: 'Wigan Warriors', titles: 7, color: '#ef4444' },
+  { club: 'Bradford Bulls', titles: 3, color: '#8b5cf6' },
   { club: 'Hull KR', titles: 1, color: '#dc2626' },
+  { club: 'Wakefield Trinity', titles: 1, color: '#06b6d4' },
 ];
 
 const NRL_WINNERS = [
@@ -514,21 +517,27 @@ const NRL_WINNERS = [
   { year: 2016, winner: 'Cronulla Sharks' },
   { year: 2017, winner: 'Melbourne Storm' },
   { year: 2018, winner: 'Sydney Roosters' },
-  { year: 2019, winner: 'Canberra Raiders' },
+  { year: 2019, winner: 'Sydney Roosters' },
   { year: 2020, winner: 'Melbourne Storm' },
   { year: 2021, winner: 'Penrith Panthers' },
   { year: 2022, winner: 'Penrith Panthers' },
   { year: 2023, winner: 'Penrith Panthers' },
   { year: 2024, winner: 'Penrith Panthers' },
   { year: 2025, winner: 'Brisbane Broncos' },
+  { year: 2026, winner: 'Sydney Roosters' },
 ];
 
+// Premierships won in the grand finals listed above. Melbourne's total includes
+// 2007 and 2009, which the NRL later stripped for salary cap breaches.
 const NRL_TITLES = [
-  { club: 'Melbourne Storm', titles: 5, color: '#8b5cf6' },
+  { club: 'Sydney Roosters', titles: 5, color: '#f59e0b' },
   { club: 'Penrith Panthers', titles: 5, color: '#ef4444' },
-  { club: 'Sydney Roosters', titles: 4, color: '#f59e0b' },
-  { club: 'Brisbane Broncos', titles: 4, color: '#f97316' },
+  { club: 'Melbourne Storm*', titles: 5, color: '#8b5cf6' },
+  { club: 'Brisbane Broncos', titles: 3, color: '#f97316' },
   { club: 'Manly Sea Eagles', titles: 2, color: '#3b82f6' },
+  { club: 'Newcastle Knights', titles: 1, color: '#60a5fa' },
+  { club: 'Canterbury Bulldogs', titles: 1, color: '#2563eb' },
+  { club: 'Wests Tigers', titles: 1, color: '#fb923c' },
   { club: 'St George Illawarra', titles: 1, color: '#10b981' },
   { club: 'South Sydney', titles: 1, color: '#ec4899' },
   { club: 'North Queensland', titles: 1, color: '#06b6d4' },
@@ -568,24 +577,24 @@ const RECORDS = [
     holder: 'Billy Slater (Australia)',
   },
   {
-    val: '16',
+    val: '17',
     desc: 'Rugby League World Cups contested',
     holder: 'Since inaugural 1954 tournament',
   },
   {
-    val: '12',
+    val: '13',
     desc: 'World Cup titles for Australia',
     holder: 'Most dominant nation in history',
   },
   {
-    val: '8',
-    desc: 'Super League titles (joint record)',
-    holder: 'Leeds Rhinos and St Helens',
+    val: '9',
+    desc: 'Super League Grand Final wins (record)',
+    holder: 'St Helens',
   },
   {
-    val: '26+ yrs',
+    val: '31 seasons',
     desc: 'Super League has run continuously',
-    holder: '1996 to present day',
+    holder: '1996 to 2026',
   },
 ];
 
@@ -651,10 +660,10 @@ function OverviewTab() {
   return (
     <div>
       <div className="rgl-kpi-row">
-        <KPI label="World Cups Held" value="16" sub="1954 to 2022" />
-        <KPI label="Australia Titles" value="12" sub="Most in history" />
-        <KPI label="Super League Seasons" value="28+" sub="Since 1996" />
-        <KPI label="NRL Seasons" value="24+" sub="Since 2000 re-brand" />
+        <KPI label="World Cups Held" value="17" sub="1954 to 2026" />
+        <KPI label="Australia Titles" value="13" sub="Most in history" />
+        <KPI label="Super League Seasons" value="31" sub="Since 1996" />
+        <KPI label="NRL Seasons" value="29" sub="1998 to 2026" />
       </div>
 
       <div className="rgl-grid-2">
@@ -734,22 +743,22 @@ function OverviewTab() {
                 <td className="highlight">Rugby League World Cup</td>
                 <td>International</td>
                 <td>1954</td>
-                <td>16</td>
-                <td><Pill variant="amber">Australia (2022)</Pill></td>
+                <td>17</td>
+                <td><Pill variant="amber">Australia (2026)</Pill></td>
               </tr>
               <tr>
                 <td className="highlight">NRL Premiership</td>
                 <td>Australia / NZ</td>
                 <td>1998 (NRL)</td>
-                <td>26+</td>
-                <td><Pill variant="red">Brisbane (2025)</Pill></td>
+                <td>29</td>
+                <td><Pill variant="red">Sydney Roosters (2026)</Pill></td>
               </tr>
               <tr>
                 <td className="highlight">Super League</td>
                 <td>England / France</td>
                 <td>1996</td>
-                <td>28+</td>
-                <td><Pill variant="red">Hull KR (2025)</Pill></td>
+                <td>31</td>
+                <td><Pill variant="red">Wakefield Trinity (2026)</Pill></td>
               </tr>
               <tr>
                 <td className="highlight">State of Origin</td>
@@ -772,10 +781,10 @@ function WorldCupTab() {
   return (
     <div>
       <div className="rgl-kpi-row">
-        <KPI label="Tournaments" value="16" sub="1954 to 2022" />
-        <KPI label="AUS Wins" value="12" sub="75% win rate" />
+        <KPI label="Tournaments" value="17" sub="1954 to 2026" />
+        <KPI label="AUS Wins" value="13" sub="76% win rate" />
         <KPI label="GBR Wins" value="3" sub="Last won in 1972" />
-        <KPI label="Only Winners" value="2" sub="AUS and Great Britain" />
+        <KPI label="Only Winners" value="3" sub="AUS, GBR and NZL" />
       </div>
 
       <div className="rgl-grid-2">
@@ -789,10 +798,10 @@ function WorldCupTab() {
           />
           <div className="rgl-note-box">
             <p className="rgl-note">
-              Australia have dominated the tournament since 1975, winning every
-              edition since. No other nation has lifted the trophy since Great
-              Britain in 1972. New Zealand have reached three finals without
-              claiming the title.
+              Australia have won all but one tournament since 1975. New Zealand
+              are the exception, beating them in the 2008 final. The two met
+              again in the 2026 final in Brisbane, where Australia won 32-12
+              for a fourth title in a row.
             </p>
           </div>
         </div>
@@ -828,59 +837,59 @@ function WorldCupTab() {
                 <th>Nation</th>
                 <th>Titles</th>
                 <th>Finals</th>
-                <th>Semi-finals</th>
+                <th>Semi-finals (since 1995)</th>
                 <th>Best Finish</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td className="highlight">Australia</td>
-                <td className="accent">12</td>
-                <td>14</td>
-                <td>16</td>
-                <td><Pill variant="amber">Champions</Pill></td>
+                <td className="accent">13</td>
+                <td>13</td>
+                <td>7</td>
+                <td><Pill variant="amber">Champions (2026)</Pill></td>
               </tr>
               <tr>
                 <td className="highlight">Great Britain</td>
                 <td className="accent">3</td>
-                <td>7</td>
-                <td>12</td>
+                <td>5</td>
+                <td>0</td>
                 <td><Pill variant="blue">Champions (1972)</Pill></td>
               </tr>
               <tr>
                 <td className="highlight">New Zealand</td>
-                <td className="accent">0</td>
-                <td>3</td>
-                <td>8</td>
-                <td><Pill variant="muted">Runner-up</Pill></td>
+                <td className="accent">1</td>
+                <td>5</td>
+                <td>6</td>
+                <td><Pill variant="blue">Champions (2008)</Pill></td>
               </tr>
               <tr>
                 <td className="highlight">England</td>
                 <td className="accent">0</td>
-                <td>1</td>
-                <td>4</td>
-                <td><Pill variant="muted">Runner-up</Pill></td>
+                <td>2</td>
+                <td>6</td>
+                <td><Pill variant="muted">Runner-up (2017)</Pill></td>
               </tr>
               <tr>
                 <td className="highlight">France</td>
                 <td className="accent">0</td>
-                <td>1</td>
-                <td>3</td>
-                <td><Pill variant="muted">Runner-up (1954)</Pill></td>
+                <td>2</td>
+                <td>0</td>
+                <td><Pill variant="muted">Runner-up (1968)</Pill></td>
               </tr>
               <tr>
                 <td className="highlight">Samoa</td>
                 <td className="accent">0</td>
-                <td>0</td>
+                <td>1</td>
                 <td>2</td>
-                <td><Pill variant="muted">Semi-final</Pill></td>
+                <td><Pill variant="muted">Runner-up (2022)</Pill></td>
               </tr>
               <tr>
                 <td className="highlight">Tonga</td>
                 <td className="accent">0</td>
                 <td>0</td>
-                <td>1</td>
-                <td><Pill variant="muted">Semi-final</Pill></td>
+                <td>2</td>
+                <td><Pill variant="muted">Semi-final (2026)</Pill></td>
               </tr>
             </tbody>
           </table>
@@ -892,9 +901,9 @@ function WorldCupTab() {
       <SectionTitle>Australia's World Cup Dominance by Era</SectionTitle>
       <div className="rgl-grid-3">
         {[
-          { era: '1954-1972', ausWins: 2, total: 4, note: 'Shared era with Great Britain' },
-          { era: '1975-1988', ausWins: 4, total: 4, note: 'Complete dominance begins' },
-          { era: '1992-2022', ausWins: 6, total: 8, note: 'Modern era total control' },
+          { era: '1954-1972', ausWins: 3, total: 6, note: 'Shared era with Great Britain' },
+          { era: '1975-1988', ausWins: 3, total: 3, note: 'Complete dominance begins' },
+          { era: '1992-2026', ausWins: 7, total: 8, note: 'Beaten only by New Zealand in 2008' },
         ].map((e) => (
           <div key={e.era} className="rgl-card" style={{ textAlign: 'center' }}>
             <div className="rgl-decade-label">{e.era}</div>
@@ -934,10 +943,10 @@ function SuperLeagueTab() {
   return (
     <div>
       <div className="rgl-kpi-row">
-        <KPI label="Seasons" value="30" sub="1996 to 2025" />
-        <KPI label="Unique Champions" value="4" sub="Different title winners" />
-        <KPI label="Leeds / Saints" value="8 each" sub="Joint record holders" />
-        <KPI label="Wigan" value="7" sub="Third most titles" />
+        <KPI label="Seasons" value="31" sub="1996 to 2026" />
+        <KPI label="Unique Champions" value="6" sub="Grand Final winners" />
+        <KPI label="St Helens" value="9" sub="Record holders" />
+        <KPI label="Leeds / Wigan" value="8 / 7" sub="Next most titles" />
       </div>
 
       <div className="rgl-grid-2">
@@ -951,16 +960,17 @@ function SuperLeagueTab() {
           />
           <div className="rgl-note-box">
             <p className="rgl-note">
-              Leeds Rhinos and St Helens are joint holders of the Super League
-              record with 8 titles each. Wigan Warriors are not far behind
-              with 7. Bradford Bulls won 2 titles before financial difficulties
-              ended their challenge era.
+              St Helens hold the Super League record with 9 Grand Final wins,
+              ahead of Leeds Rhinos on 8 and Wigan Warriors on 7. Bradford
+              Bulls won 3 between 2001 and 2005. Wakefield Trinity became the
+              newest champions in 2026, beating Warrington Wolves 23-10 at Old
+              Trafford for their first Super League title.
             </p>
           </div>
         </div>
 
         <div className="rgl-card">
-          <p className="rgl-card-title">Championship History 1998-2025</p>
+          <p className="rgl-card-title">Championship History 1998-2026</p>
           <div className="rgl-timeline">
             {SL_WINNERS.map((e) => (
               <div key={e.year} className="rgl-tl-item">
@@ -1002,24 +1012,38 @@ function SuperLeagueTab() {
               </tr>
               <tr>
                 <td className="highlight">St Helens</td>
-                <td className="accent">8</td>
+                <td className="accent">9</td>
                 <td>2022</td>
                 <td><Pill variant="blue">1999-2022</Pill></td>
                 <td>Longest title span</td>
               </tr>
               <tr>
                 <td className="highlight">Wigan Warriors</td>
-                <td className="accent">8</td>
+                <td className="accent">7</td>
                 <td>2024</td>
                 <td><Pill variant="red">1998-2024</Pill></td>
                 <td>Consistent contenders</td>
               </tr>
               <tr>
                 <td className="highlight">Bradford Bulls</td>
-                <td className="accent">2</td>
-                <td>2003</td>
-                <td><Pill variant="purple">2001-2003</Pill></td>
+                <td className="accent">3</td>
+                <td>2005</td>
+                <td><Pill variant="purple">2001-2005</Pill></td>
                 <td>Financial collapse 2012</td>
+              </tr>
+              <tr>
+                <td className="highlight">Hull KR</td>
+                <td className="accent">1</td>
+                <td>2025</td>
+                <td><Pill variant="red">2024-2025</Pill></td>
+                <td>Runners-up in 2024</td>
+              </tr>
+              <tr>
+                <td className="highlight">Wakefield Trinity</td>
+                <td className="accent">1</td>
+                <td>2026</td>
+                <td><Pill variant="blue">2026</Pill></td>
+                <td>Current champions</td>
               </tr>
             </tbody>
           </table>
@@ -1031,9 +1055,9 @@ function SuperLeagueTab() {
       <SectionTitle>Decade-by-Decade Dominance</SectionTitle>
       <div className="rgl-grid-3">
         {[
-          { decade: '2000s', dominant: 'Leeds Rhinos', titles: 5, color: ACCENT },
-          { decade: '2010s', dominant: 'Wigan Warriors', titles: 4, color: '#ef4444' },
-          { decade: '2020s', dominant: 'St Helens', titles: 4, color: '#3b82f6' },
+          { decade: '2000s', dominant: 'Leeds Rhinos', titles: 4, color: ACCENT },
+          { decade: '2010s', dominant: 'Wigan and Leeds', titles: 4, each: true, color: '#ef4444' },
+          { decade: '2020s', dominant: 'St Helens', titles: 3, color: '#3b82f6' },
         ].map((d) => (
           <div key={d.decade} className="rgl-card rgl-decade-card">
             <div className="rgl-decade-label">{d.decade}</div>
@@ -1043,7 +1067,7 @@ function SuperLeagueTab() {
             >
               {d.dominant}
             </div>
-            <div className="rgl-decade-stat">{d.titles} titles in the decade</div>
+            <div className="rgl-decade-stat">{d.titles} titles {d.each ? 'each ' : ''}in the decade</div>
           </div>
         ))}
       </div>
@@ -1065,21 +1089,28 @@ function NRLTab() {
   return (
     <div>
       <div className="rgl-kpi-row">
-        <KPI label="NRL Seasons" value="26" sub="2000 to 2025" />
-        <KPI label="Melbourne Storm" value="5 titles" sub="Most successful club" />
-        <KPI label="Penrith 3-peat" value="2021-23" sub="Recent dynasty" />
-        <KPI label="Unique Winners" value="9" sub="Different premiers" />
+        <KPI label="Grand Finals Listed" value="27" sub="2000 to 2026" />
+        <KPI label="Most Titles" value="5 each" sub="Roosters, Penrith and Storm*" />
+        <KPI label="Penrith 4 in a row" value="2021-24" sub="Recent dynasty" />
+        <KPI label="Unique Winners" value="12" sub="Different premiers" />
       </div>
 
       <div className="rgl-grid-2">
         <div className="rgl-card">
-          <p className="rgl-card-title">NRL Premiership Titles 2000-2025</p>
+          <p className="rgl-card-title">NRL Premiership Titles 2000-2026</p>
           <BarChart
             data={NRL_TITLES}
             labelKey="club"
             valueKey="titles"
             colorKey="color"
           />
+          <div className="rgl-note-box">
+            <p className="rgl-note">
+              Sydney Roosters won the 2026 Grand Final 19-18 against Newcastle
+              Knights with a golden point field goal. *Melbourne's total
+              includes 2007 and 2009, later stripped for salary cap breaches.
+            </p>
+          </div>
         </div>
 
         <div className="rgl-card">
@@ -1130,8 +1161,8 @@ function NRLTab() {
               <tr>
                 <td>Most premierships (club)</td>
                 <td className="accent">5</td>
-                <td className="highlight">Melbourne Storm</td>
-                <td>NRL era record</td>
+                <td className="highlight">Roosters, Penrith, Storm*</td>
+                <td>Grand finals since 2000</td>
               </tr>
               <tr>
                 <td>Most tries in a season</td>
@@ -1234,6 +1265,11 @@ function InternationalTab() {
           </thead>
           <tbody>
             <tr>
+              <td className="highlight">World Cup 2026 final</td>
+              <td><Pill variant="amber">Australia 32-12</Pill></td>
+              <td>Australia beat New Zealand in Brisbane on 15 November. In the semi-finals New Zealand beat Tonga 34-10 and Australia beat Samoa 44-12.</td>
+            </tr>
+            <tr>
               <td className="highlight">Ashes 2025 — England v Australia</td>
               <td><Pill variant="red">Australia 3-0</Pill></td>
               <td>First Ashes series since 2003; Wembley, Hill Dickinson Stadium and Headingley. Australia sealed it with a 14-4 second Test win and completed the whitewash 30-8.</td>
@@ -1303,7 +1339,7 @@ function InternationalTab() {
             <tbody>
               <tr>
                 <td className="highlight">Australia</td>
-                <td className="accent">12</td>
+                <td className="accent">13</td>
                 <td>1908</td>
                 <td><Pill variant="green">Active</Pill></td>
                 <td>The Kangaroos</td>
@@ -1317,7 +1353,7 @@ function InternationalTab() {
               </tr>
               <tr>
                 <td className="highlight">New Zealand</td>
-                <td className="accent">0</td>
+                <td className="accent">1</td>
                 <td>1908</td>
                 <td><Pill variant="green">Active</Pill></td>
                 <td>The Kiwis</td>
@@ -1489,10 +1525,10 @@ function RecordsTab() {
               </tr>
               <tr>
                 <td>Consecutive WC wins</td>
-                <td className="accent">9+</td>
+                <td className="accent">6</td>
                 <td className="highlight">Australia</td>
                 <td>World Cup</td>
-                <td>1975-2022</td>
+                <td>1975-2000</td>
               </tr>
             </tbody>
           </table>
@@ -1517,20 +1553,20 @@ function RecordsTab() {
               <tr>
                 <td>Most World Cup titles</td>
                 <td className="highlight">Australia</td>
-                <td className="accent">12</td>
+                <td className="accent">13</td>
                 <td>All-time record</td>
               </tr>
               <tr>
                 <td>Most Super League titles</td>
-                <td className="highlight">Leeds / St Helens</td>
-                <td className="accent">8</td>
-                <td>Joint record</td>
+                <td className="highlight">St Helens</td>
+                <td className="accent">9</td>
+                <td>Outright record</td>
               </tr>
               <tr>
                 <td>Most NRL titles (era)</td>
-                <td className="highlight">Melbourne Storm</td>
+                <td className="highlight">Roosters, Penrith, Storm*</td>
                 <td className="accent">5</td>
-                <td>NRL era only</td>
+                <td>Since 2000 (*two later stripped)</td>
               </tr>
               <tr>
                 <td>Consecutive NRL titles</td>
@@ -1547,8 +1583,8 @@ function RecordsTab() {
               <tr>
                 <td>Longest WC winning run</td>
                 <td className="highlight">Australia</td>
-                <td className="accent">9 consecutive</td>
-                <td>1975-2022</td>
+                <td className="accent">6 titles in a row</td>
+                <td>1975-2000</td>
               </tr>
             </tbody>
           </table>
@@ -1598,7 +1634,7 @@ export default function RugbyLeagueStatNations() {
             </p>
             <div className="rgl-stats-strip">
               <div className="rgl-stat-item">
-                <span className="rgl-stat-val">16</span>
+                <span className="rgl-stat-val">17</span>
                 <span className="rgl-stat-lbl">World Cups</span>
               </div>
               <div className="rgl-stat-item">
@@ -1606,11 +1642,11 @@ export default function RugbyLeagueStatNations() {
                 <span className="rgl-stat-lbl">AUS Win Rate</span>
               </div>
               <div className="rgl-stat-item">
-                <span className="rgl-stat-val">28</span>
+                <span className="rgl-stat-val">31</span>
                 <span className="rgl-stat-lbl">Super League Seasons</span>
               </div>
               <div className="rgl-stat-item">
-                <span className="rgl-stat-val">24</span>
+                <span className="rgl-stat-val">29</span>
                 <span className="rgl-stat-lbl">NRL Seasons</span>
               </div>
               <div className="rgl-stat-item">
