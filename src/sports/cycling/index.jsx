@@ -69,6 +69,7 @@ const VUELTA_MULTI_WINNERS = [
   { rider: 'Alejandro Valverde', wins: 1 },
   { rider: 'Chris Froome', wins: 1 },
   { rider: 'Sepp Kuss', wins: 1 },
+  { rider: 'Enric Mas', wins: 1 },
   { rider: 'Jonas Vingegaard', wins: 1 },
 ];
 
@@ -121,7 +122,7 @@ const NATIONS_GRAND_TOUR = [
   { nation: 'Belgium', wins: 37 },
   { nation: 'France', wins: 36 },
   { nation: 'Italy', wins: 30 },
-  { nation: 'Spain', wins: 24 },
+  { nation: 'Spain', wins: 25 },
   { nation: 'USA', wins: 13 },
   { nation: 'Slovenia', wins: 11 },
   { nation: 'Switzerland', wins: 8 },
@@ -142,6 +143,7 @@ const UCI_WORLDS = [
   { year: 2023, winner: 'Mathieu van der Poel' },
   { year: 2024, winner: 'Tadej Pogacar' },
   { year: 2025, winner: 'Tadej Pogacar' },
+  { year: 2026, winner: 'Brandon McNulty' },
 ];
 
 const TABS = ['Overview', "Tour de France", "Giro d'Italia", 'Vuelta', 'Monuments', 'Records'];
@@ -667,7 +669,7 @@ function OverviewPanel() {
           <BarChart data={NATIONS_GRAND_TOUR} valueKey="wins" labelKey="nation" />
         </div>
         <div className="cyc-card">
-          <div className="cyc-section-title">UCI Worlds Road Race (2017–2025)</div>
+          <div className="cyc-section-title">UCI Worlds Road Race (2017–2026)</div>
           <div className="cyc-worlds-grid">
             {UCI_WORLDS.map(w => (
               <div className="cyc-worlds-card" key={w.year}>
@@ -871,8 +873,8 @@ function VueltaPanel() {
     <>
       <div className="cyc-grid-3">
         <div className="cyc-stat-card">
-          <div className="cyc-stat-card-val">80</div>
-          <div className="cyc-stat-card-lbl">Editions (1935–2025)</div>
+          <div className="cyc-stat-card-val">81</div>
+          <div className="cyc-stat-card-lbl">Editions (1935–2026)</div>
           <div className="cyc-stat-card-sub">youngest Grand Tour</div>
         </div>
         <div className="cyc-stat-card">
@@ -881,9 +883,9 @@ function VueltaPanel() {
           <div className="cyc-stat-card-sub">Heras &amp; Roglic</div>
         </div>
         <div className="cyc-stat-card">
-          <div className="cyc-stat-card-val">2023</div>
-          <div className="cyc-stat-card-lbl">Sepp Kuss</div>
-          <div className="cyc-stat-card-sub">first American winner</div>
+          <div className="cyc-stat-card-val">2026</div>
+          <div className="cyc-stat-card-lbl">Enric Mas</div>
+          <div className="cyc-stat-card-sub">first Grand Tour title</div>
         </div>
       </div>
 
@@ -932,7 +934,7 @@ function VueltaPanel() {
             <tr><td>Leader jersey</td><td>Rojo (red) — worn by overall GC leader</td></tr>
             <tr><td>Timing</td><td>September, closing the Grand Tour season</td></tr>
             <tr><td>Iconic climbs</td><td>Angliru, Lagos de Covadonga, Alto de l'Angliru</td></tr>
-            <tr><td>Primoz Roglic</td><td>4 consecutive victories 2019–2022, tying the all-time record</td></tr>
+            <tr><td>Primoz Roglic</td><td>4 victories (2019, 2020, 2021 and 2024), tying the all-time record</td></tr>
             <tr><td>Spanish dominance</td><td>Spain has the most Vuelta victories by nation</td></tr>
           </tbody>
         </table>

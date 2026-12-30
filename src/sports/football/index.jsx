@@ -151,15 +151,18 @@ var COPA_WINNERS = [
   {year:2021,winner:"Argentina"},{year:2024,winner:"Argentina"}
 ];
 
-// Career totals current to 9 August 2026 (post FIFA World Cup 2026)
+// Career totals current to 17 November 2026 (end of the Nations League league phase)
 var TOP_INTL_SCORERS = [
-  {player:"Cristiano Ronaldo",country:"Portugal",goals:146,caps:233},
-  {player:"Lionel Messi",country:"Argentina",goals:125,caps:207},
+  {player:"Cristiano Ronaldo",country:"Portugal",goals:146,caps:234},
+  {player:"Lionel Messi",country:"Argentina",goals:126,caps:208},
   {player:"Ali Daei",country:"Iran",goals:108,caps:148},
-  {player:"Sunil Chhetri",country:"India",goals:94,caps:151},
+  {player:"Sunil Chhetri",country:"India",goals:95,caps:157},
+  {player:"Romelu Lukaku",country:"Belgium",goals:94,caps:135},
+  {player:"Harry Kane",country:"England",goals:93,caps:127},
+  {player:"Robert Lewandowski",country:"Poland",goals:92,caps:172},
   {player:"Mokhtar Dahari",country:"Malaysia",goals:89,caps:142},
-  {player:"Ali Mabkhout",country:"UAE",goals:85,caps:112},
-  {player:"Robert Lewandowski",country:"Poland",goals:84,caps:157}
+  {player:"Ali Mabkhout",country:"UAE",goals:85,caps:115},
+  {player:"Ferenc Puskas",country:"Hungary",goals:84,caps:89}
 ];
 
 var WC_GOLDEN_BOOTS = [
@@ -1308,7 +1311,7 @@ function FBRecords({matches}) {
   },[matches]);
 
   return <div>
-    <FBCard title="Top International Scorers (All Time, to 9 Aug 2026)" icon={<Goal size={16}/>}>
+    <FBCard title="Top International Scorers (All Time, to 17 Nov 2026)" icon={<Goal size={16}/>}>
       <FBMT headers={["#","Player","Country","Goals","Caps"]} alignRight={[3,4]}
         rows={TOP_INTL_SCORERS.map(function(p,i){return [
           i+1,

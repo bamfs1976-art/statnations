@@ -408,22 +408,32 @@ const WOMENS_SLAM_TOTALS = [
   { player: 'Monica Seles',        country: 'USA', flag: '🇺🇸', total: 9  },
   { player: 'Iga Swiatek',         country: 'POL', flag: '🇵🇱', total: 6  },
   { player: 'Aryna Sabalenka',     country: 'BLR', flag: '🏳️', total: 4  },
+  { player: 'Elena Rybakina',      country: 'KAZ', flag: '🇰🇿', total: 3  },
   { player: 'Coco Gauff',          country: 'USA', flag: '🇺🇸', total: 2  },
-  { player: 'Elena Rybakina',      country: 'KAZ', flag: '🇰🇿', total: 2  },
 ];
 
+// ATP year-end world No. 1s, 1973 to 2026 (one per season, so the finishes sum to 54)
 const ATP_YEAR_END_NO1 = [
   { player: 'Novak Djokovic', finishes: 8 },
-  { player: 'Ivan Lendl',     finishes: 8 },
-  { player: 'Pete Sampras',   finishes: 6 },
-  { player: 'Jimmy Connors',  finishes: 5 },
-  { player: 'Roger Federer',  finishes: 5 },
-  { player: 'John McEnroe',   finishes: 4 },
+  { player: 'Pete Sampras', finishes: 6 },
+  { player: 'Jimmy Connors', finishes: 5 },
+  { player: 'Roger Federer', finishes: 5 },
+  { player: 'Rafael Nadal', finishes: 5 },
+  { player: 'John McEnroe', finishes: 4 },
+  { player: 'Ivan Lendl', finishes: 4 },
+  { player: 'Bjorn Borg', finishes: 2 },
+  { player: 'Stefan Edberg', finishes: 2 },
   { player: 'Lleyton Hewitt', finishes: 2 },
-  { player: 'Rafael Nadal',   finishes: 2 },
   { player: 'Carlos Alcaraz', finishes: 2 },
-  { player: 'Andy Murray',    finishes: 1 },
-  { player: 'Jannik Sinner',  finishes: 1 },
+  { player: 'Ilie Nastase', finishes: 1 },
+  { player: 'Mats Wilander', finishes: 1 },
+  { player: 'Jim Courier', finishes: 1 },
+  { player: 'Andre Agassi', finishes: 1 },
+  { player: 'Gustavo Kuerten', finishes: 1 },
+  { player: 'Andy Roddick', finishes: 1 },
+  { player: 'Andy Murray', finishes: 1 },
+  { player: 'Jannik Sinner', finishes: 1 },
+  { player: 'Alexander Zverev', finishes: 1 },
 ];
 
 const RECENT_SLAMS = {
@@ -452,16 +462,16 @@ const RECENT_SLAMS = {
     { year: 2021, winner: 'Novak Djokovic', country: '🇷🇸' },
   ],
   uso: [
+    { year: 2026, winner: 'Alexander Zverev', country: '🇩🇪' },
     { year: 2025, winner: 'Carlos Alcaraz',   country: '🇪🇸' },
     { year: 2024, winner: 'Jannik Sinner',    country: '🇮🇹' },
     { year: 2023, winner: 'Novak Djokovic',   country: '🇷🇸' },
     { year: 2022, winner: 'Carlos Alcaraz',   country: '🇪🇸' },
     { year: 2021, winner: 'Daniil Medvedev',  country: '🇷🇺' },
-    { year: 2020, winner: 'Dominic Thiem',    country: '🇦🇹' },
   ],
 };
 
-// Women's singles champions, most recent first (US Open 2026 is played 31 Aug – 13 Sep)
+// Women's singles champions, most recent first (complete to the 2026 US Open)
 const RECENT_SLAMS_WOMEN = {
   ao:  [
     { year: 2026, winner: 'Elena Rybakina', country: '🇰🇿' },
@@ -488,12 +498,12 @@ const RECENT_SLAMS_WOMEN = {
     { year: 2021, winner: 'Ashleigh Barty',   country: '🇦🇺' },
   ],
   uso: [
+    { year: 2026, winner: 'Elena Rybakina',  country: '🇰🇿' },
     { year: 2025, winner: 'Aryna Sabalenka', country: '🏳️' },
     { year: 2024, winner: 'Aryna Sabalenka', country: '🏳️' },
     { year: 2023, winner: 'Coco Gauff',      country: '🇺🇸' },
     { year: 2022, winner: 'Iga Swiatek',     country: '🇵🇱' },
     { year: 2021, winner: 'Emma Raducanu',   country: '🇬🇧' },
-    { year: 2020, winner: 'Naomi Osaka',     country: '🇯🇵' },
   ],
 };
 
@@ -523,7 +533,7 @@ const H2H_DATA = [
 
 const RADAR_DATA = [
   { stat: 'Slam Titles', djokovic: 100, nadal: 92,  federer: 83  },
-  { stat: 'Year-End #1', djokovic: 100, nadal: 25,  federer: 63  },
+  { stat: 'Year-End #1', djokovic: 100, nadal: 63,  federer: 63  },
   { stat: 'Wimbledon',   djokovic: 88,  nadal: 38,  federer: 100 },
   { stat: 'Clay Mastery',djokovic: 60,  nadal: 100, federer: 30  },
   { stat: 'US Open',     djokovic: 80,  nadal: 80,  federer: 100 },
@@ -548,7 +558,7 @@ const HISTORY_TIMELINE = [
   { year: '2023', event: 'Djokovic Reaches 24 Slams', desc: 'Djokovic wins his 24th Grand Slam title at the US Open, cementing his status as statistical GOAT.' },
   { year: '2024', event: 'New Generation Rises', desc: 'Carlos Alcaraz and Jannik Sinner each claim multiple Grand Slam titles, closing the Big Three era.' },
   { year: '2025', event: 'Alcaraz and Sinner Share the Slams', desc: 'The pair win all four majors between them for a second year running; Alcaraz finishes as year-end world No. 1.' },
-  { year: '2026', event: 'The Field Opens Up', desc: 'Alexander Zverev wins a maiden major at Roland Garros and first-time champions Elena Rybakina, Mirra Andreeva and Linda Noskova take the first three women\'s slams of the year.' },
+  { year: '2026', event: 'The Field Opens Up', desc: 'Alexander Zverev wins his first two majors, Roland Garros and the US Open, and becomes the first German man to finish as year-end No. 1. Carlos Alcaraz completes the career Grand Slam in Melbourne and wins the ATP Finals. Elena Rybakina takes the Australian and US Opens, while Mirra Andreeva and Linda Noskova win first majors.' },
 ];
 
 const SLAM_BAR_DATA = MENS_SLAM_TOTALS.slice(0, 8).map(p => ({
@@ -617,7 +627,7 @@ function OverviewTab() {
         <div className="ten-card-sm">
           <div className="ten-stat-value">8</div>
           <div className="ten-stat-label">Most Year-End No.1</div>
-          <div className="ten-stat-sub">Djokovic & Lendl (tied)</div>
+          <div className="ten-stat-sub">Novak Djokovic (SRB)</div>
         </div>
       </div>
 
@@ -708,7 +718,7 @@ function GrandSlamsTab() {
 
   return (
     <div>
-      <p className="ten-section-sub">Recent Grand Slam men's singles winners across all four majors — up to date to 9 August 2026 (the US Open runs 31 Aug – 13 Sep)</p>
+      <p className="ten-section-sub">Recent Grand Slam men's singles winners across all four majors — complete to the 2026 US Open</p>
 
       <div className="ten-slam-grid">
         {Object.entries(slamMeta).map(([key, info]) => (
@@ -979,7 +989,7 @@ function ATPRecordsTab() {
               { record: 'Most French Open titles',            player: 'Rafael Nadal',             mark: '14 titles',        year: '2022',    status: 'Retired'  },
               { record: 'Most weeks at World No. 1',          player: 'Novak Djokovic',           mark: '428+ weeks',       year: 'Ongoing', status: 'Active'   },
               { record: 'Career Golden Masters (all 9)',      player: 'Novak Djokovic',           mark: 'All 9 Masters',    year: '2016',    status: 'Active'   },
-              { record: 'Year-End #1 most times',             player: 'Djokovic / Lendl',         mark: '8 times each',     year: '2023',    status: 'Tied'     },
+              { record: 'Year-End #1 most times',             player: 'Novak Djokovic',           mark: '8 times',          year: '2023',    status: 'Active'   },
               { record: 'Most US Open titles (Open Era)',     player: 'Connors / Sampras / Federer', mark: '5 each',        year: 'Various', status: 'Tied'     },
               { record: 'Fastest serve recorded',             player: 'Sam Groth',                mark: '263 km/h',         year: '2012',    status: 'Standing' },
               { record: 'Youngest ATP World No. 1',           player: 'Carlos Alcaraz',           mark: '19 yrs 4 months',  year: '2022',    status: 'Standing' },
@@ -1014,8 +1024,8 @@ function ATPRecordsTab() {
             {[
               { player: 'Jimmy Connors',   titles: 109, years: '1972–1996'    },
               { player: 'Roger Federer',   titles: 103, years: '1998–2022'    },
+              { player: 'Novak Djokovic',  titles: 102, years: '2003–present' },
               { player: 'Ivan Lendl',      titles: 94,  years: '1978–1994'    },
-              { player: 'Novak Djokovic',  titles: 98,  years: '2003–present' },
               { player: 'Rafael Nadal',    titles: 92,  years: '2001–2024'    },
               { player: 'John McEnroe',    titles: 77,  years: '1978–1992'    },
               { player: 'Pete Sampras',    titles: 64,  years: '1988–2002'    },
